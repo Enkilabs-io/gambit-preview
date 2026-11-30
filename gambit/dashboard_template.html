@@ -477,6 +477,15 @@ input::placeholder { color: var(--text-faint); }
 .stage__hud--tr { top: 14px; right: 14px; text-align: right; }
 .stage__hud--bl { bottom: 14px; left: 14px; }
 .stage__hud--br { bottom: 14px; right: 14px; text-align: right; }
+.stage__caption {
+  flex: 0 0 auto;
+  padding: 8px 16px 12px;
+  font: 500 10px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: right;
+}
 .stage__hud .key { color: var(--text-faint); }
 .stage__hud .val { color: var(--cyan); }
 
@@ -997,10 +1006,8 @@ input::placeholder { color: var(--text-faint); }
           <div><span class="key">N = </span><span class="val" id="hud-n">0</span></div>
           <div><span class="key">AVG = </span><span class="val" id="hud-mu">0</span></div>
         </div>
-        <div class="stage__hud stage__hud--br">
-          <div>Click a site for detail · ESC deselects</div>
-        </div>
       </div>
+      <div class="stage__caption">Click a site for detail. Press Escape to deselect.</div>
     </section>
 
     <!-- RIGHT: SITE DETAIL -->
@@ -1059,11 +1066,11 @@ input::placeholder { color: var(--text-faint); }
     </div>
 <!--GAMBIT_REPORT_FOOTER-->
     <div style="display:flex;align-items:center;justify-content:flex-end;padding:0 16px;border-top:1px solid var(--border);margin-top:8px;padding-top:8px;">
-      <a href="https://enkilabs.io" target="_blank" rel="noopener"
+      <a href="https://github.com/Enkilabs-io/gambit" target="_blank" rel="noopener"
          style="font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
                 color:var(--text-faint);text-decoration:none;opacity:.5;transition:opacity .2s;"
          onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='.5'">
-        Powered by Gambit · enkilabs.io
+        Powered by Gambit
       </a>
     </div>
 <!--/GAMBIT_REPORT_FOOTER-->

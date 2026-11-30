@@ -779,6 +779,8 @@ def test_dashboard_banners_and_department_counts():
         check(f"no {term!r} in the dashboard or briefing", term not in dash and term not in brief)
     check("department counts use a Map (a department named __proto__ is counted)",
           "new Map()" in dash and "const deptCounts = {}" not in dash)
+    check("briefing header subtitle is only the date window",
+          "hdr-sub" in brief and "+ ` · ${p.cohort_label}`" not in brief)
     import shutil
     import subprocess
     node = shutil.which("node")

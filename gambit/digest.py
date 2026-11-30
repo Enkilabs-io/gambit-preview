@@ -1216,7 +1216,7 @@ def cmd_audit() -> int:
         print(f"No valid domains in {cfg['watchlist']}; nothing to audit.")
         return 2
     saved = sys.argv
-    sys.argv = ["audit", str(cfg["watchlist"]), "-o", str(cfg["out"] / "audit"), "--cohort", cfg["cohort"]]
+    sys.argv = ["audit", str(cfg["watchlist"]), "-o", str(cfg["out"] / "audit"), "--cohort", cfg["cohort"], "--title", cfg["cohort"]]
     try:
         audit.main()
     finally:

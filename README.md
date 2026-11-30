@@ -153,15 +153,15 @@ No terminal, no installs, no keys. Gambit runs on your own free GitHub account, 
    <!-- Screenshot: the "Use this template" button and the create form -->
 3. **Turn on your web page.** In your new copy, click **Settings**, then **Pages** on the left. Under **Source**, pick **GitHub Actions**.
    <!-- Screenshot: Settings, Pages, Source set to GitHub Actions -->
-4. **Tell Gambit who to watch.** Click the **Actions** tab, then **Gambit (no-code)** on the left, then **Run workflow**. Type your competitors' websites, separated by commas (like `rival.com, other.io`). Add your own site if you want to see how you compare. The report name is optional; leave it blank to keep the name you already chose. Click the green **Run workflow** button.
+4. **Tell Gambit who to watch.** Click the **Actions** tab, then **Gambit (no-code)** on the left, then **Run workflow**. Type your competitors' websites, separated by commas (like `rival.com, other.io`). You can add a name, like `Payman (paymanai.com)`. Add your own site if you want to see how you compare. The report name is optional; leave it blank to keep the name you already chose. Click the green **Run workflow** button. When it finishes, the Pages link is a short phone-friendly report: current scores, then this week's brief.
    <!-- Screenshot: the Run workflow form filled in -->
-5. **Wait a few minutes.** Refresh the page until the run shows a green check, then click it. Your dashboard link is at the top under **Your dashboard is live**.
-   <!-- Screenshot: the finished run with the dashboard link -->
+5. **Wait a few minutes.** Refresh the page until the run shows a green check, then click it. Your report link is at the top under **Your report is live**.
+   <!-- Screenshot: the finished run with the report link -->
 6. **Bookmark the link.** Gambit checks the same sites again every Monday and updates the page. The first week saves a starting point, so the "what changed" brief gets interesting from week two.
 
 Good to know:
 
-- **Your list is public** when your copy is Public, and so is your dashboard. That is what makes the free web page work. Want it private? Pick **Private** in step 2 and skip step 3. Each run then has a **gambit-report** download at the bottom of the run page instead of a link.
+- **Your list is public** when your copy is Public, and so is your report. That is what makes the free web page work. Want it private? Pick **Private** in step 2 and skip step 3. Each run then has a **gambit-report** download at the bottom of the run page (index.html, plus scores.html when the audit step ran and this-week.html when a weekly brief is available), not the interactive CLI dashboards.
 - **Change who you watch** any time: run step 4 again and type the whole new list, your own site included. Leave the form empty to rescan your saved list now.
 - **Get it in Slack** (optional): add a repository secret named `SLACK_WEBHOOK_URL` (Settings, then Secrets and variables, then Actions) with a Slack incoming webhook URL.
 - **It is free.** Runs use GitHub Actions minutes on your account. Public copies use no paid minutes; private ones use a few minutes a week of the free monthly allowance.

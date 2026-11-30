@@ -976,17 +976,17 @@ def test_report_footer_toggle():
             on_audit = _audit(td / "audit-default.html")
             on_brief = _brief(td / "brief-default.html")
             check("audit report includes the Powered by Gambit footer by default",
-                  "Powered by Gambit" in on_audit and "enkilabs.io" in on_audit)
+                  "Powered by Gambit" in on_audit and "github.com/Enkilabs-io/gambit" in on_audit)
             check("briefing includes the Powered by Gambit footer by default",
-                  "Powered by Gambit" in on_brief and "enkilabs.io" in on_brief)
+                  "Powered by Gambit" in on_brief and "github.com/Enkilabs-io/gambit" in on_brief)
 
             os.environ["GAMBIT_REPORT_FOOTER"] = "0"
             off_audit = _audit(td / "audit-off.html")
             off_brief = _brief(td / "brief-off.html")
             check("audit report omits the footer when GAMBIT_REPORT_FOOTER=0",
-                  "Powered by Gambit" not in off_audit and "enkilabs.io" not in off_audit)
+                  "Powered by Gambit" not in off_audit and "github.com/Enkilabs-io/gambit" not in off_audit)
             check("briefing omits the footer when GAMBIT_REPORT_FOOTER=0",
-                  "Powered by Gambit" not in off_brief and "enkilabs.io" not in off_brief)
+                  "Powered by Gambit" not in off_brief and "github.com/Enkilabs-io/gambit" not in off_brief)
             check("audit report keeps the brand line when the footer is off",
                   "Gambit · AI readiness audit" in off_audit)
             check("briefing keeps the brand line when the footer is off",
@@ -1001,7 +1001,7 @@ def test_report_footer_toggle():
             os.environ["GAMBIT_REPORT_FOOTER"] = "1"
             back = _audit(td / "audit-on.html")
             check("audit report includes the footer when GAMBIT_REPORT_FOOTER=1",
-                  "Powered by Gambit" in back and "enkilabs.io" in back)
+                  "Powered by Gambit" in back and "github.com/Enkilabs-io/gambit" in back)
     finally:
         if old is None:
             os.environ.pop("GAMBIT_REPORT_FOOTER", None)

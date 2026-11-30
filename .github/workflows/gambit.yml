@@ -1,6 +1,6 @@
 # No-code Gambit: run it from the Actions tab, no terminal needed.
 # Fill in the "Run workflow" form once; after that it runs by itself every
-# Monday and publishes your dashboard to GitHub Pages (if Pages is turned on).
+# Monday and publishes your report to GitHub Pages (if Pages is turned on).
 # Everything runs on your own GitHub account. Nothing is sent to EnkiLabs.
 name: Gambit (no-code)
 
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       competitors:
-        description: "Competitor websites, separated by commas (example: rival.com, other.io). Leave empty to reuse your saved list."
+        description: "Competitor websites, separated by commas (example: rival.com, other.io, or Payman (paymanai.com)). Leave empty to reuse your saved list."
         required: false
         type: string
       my_site:
@@ -88,6 +88,10 @@ jobs:
           GAMBIT_INPUT_TITLE: ${{ inputs.title }}
         run: python gambit/nocode.py settings --state state
 
+      - name: Note the scan start
+        if: steps.settings.outputs.ready == 'true'
+        run: touch "$RUNNER_TEMP/gambit-scan-start"
+
       - name: Weekly scan (what changed)
         id: scan
         if: steps.settings.outputs.ready == 'true'
@@ -105,8 +109,17 @@ jobs:
         run: |
           if [ "$SCAN_OUTCOME" = "success" ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "stale_brief=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=false" >> "$GITHUB_OUTPUT"
+            stale_brief=true
+            brief_dir="state/data/output"
+            if [ -d "$brief_dir" ]; then
+              if find "$brief_dir" -maxdepth 1 -name 'watchdog_mine_*.html' -newer "$RUNNER_TEMP/gambit-scan-start" -print -quit | grep -q .; then
+                stale_brief=false
+              fi
+            fi
+            echo "stale_brief=$stale_brief" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Score every site now
@@ -115,11 +128,12 @@ jobs:
           PYTHONPATH: gambit
         run: python gambit/digest.py audit
 
-      - name: Build your dashboard page
+      - name: Build your report page
         if: steps.settings.outputs.ready == 'true'
         env:
           PYTHONPATH: gambit
-        run: python gambit/nocode.py site --state state --out _site --updated "$(date -u '+%B %-d, %Y')"
+          GAMBIT_STALE_BRIEF: ${{ steps.scan_ok.outputs.stale_brief }}
+        run: python gambit/nocode.py site --state state --out _site --stale-brief "$GAMBIT_STALE_BRIEF"
 
       - name: Keep a downloadable copy
         if: steps.settings.outputs.ready == 'true'
@@ -249,7 +263,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Publish your dashboard
+      - name: Publish your report
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
@@ -258,7 +272,7 @@ jobs:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
         run: |
           {
-            echo "### Your dashboard is live"
+            echo "### Your report is live"
             echo
             echo "Open it here: ${PAGE_URL}"
             echo
