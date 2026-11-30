@@ -1,0 +1,262 @@
+# No-code Gambit: run it from the Actions tab, no terminal needed.
+# Fill in the "Run workflow" form once; after that it runs by itself every
+# Monday and publishes your dashboard to GitHub Pages (if Pages is turned on).
+# Everything runs on your own GitHub account. Nothing is sent to EnkiLabs.
+name: Gambit (no-code)
+
+on:
+  workflow_dispatch:
+    inputs:
+      competitors:
+        description: "Competitor websites, separated by commas (example: rival.com, other.io). Leave empty to reuse your saved list."
+        required: false
+        type: string
+      my_site:
+        description: "Your own website (optional, example: mysite.com)"
+        required: false
+        type: string
+      title:
+        description: "Name for your report (optional). Leave blank to keep the current name."
+        required: false
+        type: string
+  schedule:
+    # Every Monday at 12:00 UTC (8 AM New York, 7 AM in winter).
+    - cron: "0 12 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gambit-nocode
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.repository != 'Enkilabs-io/gambit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      ready: ${{ steps.settings.outputs.ready }}
+      pages: ${{ steps.pages.outputs.enabled }}
+      scan_ok: ${{ steps.scan_ok.outputs.ok }}
+      state_changed: ${{ steps.save_state.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Gambit
+        run: pip install -r requirements.txt
+
+      - name: Load your saved list and history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: bearer ${GH_TOKEN}"
+          set +e
+          git -c "http.extraheader=${auth}" ls-remote --exit-code --heads "$remote" gambit-data >/dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git -c "http.extraheader=${auth}" clone --quiet --branch gambit-data "$remote" state
+          elif [ "$code" -eq 2 ]; then
+            git init --quiet state
+            git -C state checkout --quiet --orphan gambit-data
+          else
+            echo "::error title=Could not read your saved list::GitHub did not answer. Run the workflow again in a few minutes."
+            exit 1
+          fi
+          git -C state remote remove origin 2>/dev/null || true
+
+      - name: Read the form
+        id: settings
+        env:
+          PYTHONPATH: gambit
+          GAMBIT_INPUT_COMPETITORS: ${{ inputs.competitors }}
+          GAMBIT_INPUT_MY_SITE: ${{ inputs.my_site }}
+          GAMBIT_INPUT_TITLE: ${{ inputs.title }}
+        run: python gambit/nocode.py settings --state state
+
+      - name: Weekly scan (what changed)
+        id: scan
+        if: steps.settings.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          PYTHONPATH: gambit
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python gambit/digest.py run
+
+      - name: Record scan step result
+        id: scan_ok
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+        run: |
+          if [ "$SCAN_OUTCOME" = "success" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Score every site now
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          PYTHONPATH: gambit
+        run: python gambit/digest.py audit
+
+      - name: Build your dashboard page
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          PYTHONPATH: gambit
+        run: python gambit/nocode.py site --state state --out _site --updated "$(date -u '+%B %-d, %Y')"
+
+      - name: Keep a downloadable copy
+        if: steps.settings.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gambit-report
+          path: _site
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Is GitHub Pages turned on?
+        id: pages
+        if: steps.settings.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>&1)
+          code=$?
+          set -e
+          pages_on=false
+          if [ "$code" -ne 0 ]; then
+            if echo "$build_type" | grep -q 'HTTP 404'; then
+              pages_on=false
+            else
+              echo "::error::Could not read GitHub Pages settings."
+              echo "$build_type" | sed 's/\(bearer \)[^ ]*/\1REDACTED/gi'
+              exit 1
+            fi
+          elif [ "$build_type" = "workflow" ]; then
+            pages_on=true
+          fi
+          if [ "$pages_on" = true ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$pages_on" != true ]; then
+            {
+              echo "### Your report is ready to download"
+              echo
+              echo "Scroll down to **Artifacts** and click **gambit-report**, then open index.html."
+              echo
+              echo "Want a web link instead? Go to **Settings**, then **Pages**, set **Source** to"
+              echo "**GitHub Actions**, then run this workflow again."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Prepare the web page
+        if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+      - name: Save history for next week
+        id: save_state
+        if: ${{ !cancelled() && steps.settings.outputs.ready == 'true' }}
+        run: |
+          cd state
+          printf '%s\n' '# Saved by the Gambit (no-code) workflow. Do not edit by hand.' > README.md
+          printf '%s\n' '.run.lock' > .gitignore
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Gambit weekly scan $(date -u +%Y-%m-%d)"
+          git bundle create ../gambit-data.bundle gambit-data
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload state for push
+        if: ${{ !cancelled() && steps.save_state.outputs.changed == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gambit-state
+          path: gambit-data.bundle
+          retention-days: 1
+
+  save:
+    needs: scan
+    if: ${{ !cancelled() && github.repository != 'Enkilabs-io/gambit' && needs.scan.outputs.ready == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download saved state
+        if: needs.scan.outputs.state_changed == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: gambit-state
+          path: bundle
+
+      - name: Push history branch
+        if: needs.scan.outputs.state_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: bearer ${GH_TOKEN}"
+          git clone --quiet --branch gambit-data bundle/gambit-data.bundle repo
+          git -C repo -c "http.extraheader=${auth}" push "$remote" gambit-data:gambit-data
+
+      - name: Scan or Slack problem
+        if: ${{ needs.scan.outputs.scan_ok != 'true' || needs.scan.result == 'failure' }}
+        run: |
+          {
+            echo "The weekly scan or the Slack message had a problem. Your report was still saved."
+            echo "Open the Weekly scan step in the scan job to see why."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+  publish:
+    needs: scan
+    if: github.repository != 'Enkilabs-io/gambit' && needs.scan.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish your dashboard
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Show the link
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          {
+            echo "### Your dashboard is live"
+            echo
+            echo "Open it here: ${PAGE_URL}"
+            echo
+            echo "Bookmark it. Gambit updates it every Monday."
+          } >> "$GITHUB_STEP_SUMMARY"

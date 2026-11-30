@@ -1,0 +1,11 @@
+# Allowlist: only what the image needs is sent to the Docker builder.
+# Never .env, data/, watchlists, reports or .git.
+*
+!requirements.txt
+!gambit/
+!gambit/**
+!examples/
+!examples/**
+!docker-entrypoint.sh
+**/__pycache__
+**/*.pyc

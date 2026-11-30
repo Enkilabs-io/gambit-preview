@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI READINESS // __REPORT_TITLE__</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+/* ============================================================ TOKENS */
+:root {
+  --bg:           #06070a;
+  --bg-grid:      #0a0d12;
+  --panel:        #0c0f15;
+  --panel-2:      #11151d;
+  --panel-3:      #161b25;
+  --panel-hover:  #1a2030;
+  --border:       #1c2230;
+  --border-2:     #2a3142;
+  --border-3:     #3b4459;
+  --text:         #e6ebf2;
+  --text-muted:   #8c95a3;
+  --text-dim:     #5a6573;
+  --text-faint:   #3a4150;
+
+  --cyan:         #4dd6ff;
+  --cyan-soft:    rgba(77, 214, 255, 0.12);
+  --cyan-edge:    rgba(77, 214, 255, 0.35);
+  --amber:        #ff9d3c;
+  --amber-soft:   rgba(255, 157, 60, 0.12);
+  --amber-edge:   rgba(255, 157, 60, 0.4);
+  --red:          #ff4d5e;
+  --red-soft:     rgba(255, 77, 94, 0.12);
+  --red-edge:     rgba(255, 77, 94, 0.4);
+  --green:        #2ed47a;
+  --green-soft:   rgba(46, 212, 122, 0.12);
+  --green-edge:   rgba(46, 212, 122, 0.35);
+
+  --topbar:   #5b6b7a;
+  --topbar-bg:#10161c;
+
+  --mono:         'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:         'Inter Tight', system-ui, -apple-system, sans-serif;
+  --ease:         cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================ BASE */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background:
+    linear-gradient(rgba(77,214,255,0.015) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(77,214,255,0.015) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(circle at 50% 35%, #0d1218 0%, #06070a 70%);
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+input::placeholder { color: var(--text-faint); }
+::selection { background: var(--cyan); color: var(--bg); }
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 0; }
+*::-webkit-scrollbar-thumb:hover { background: var(--border-3); }
+
+/* ============================================================ APP SHELL */
+.app {
+  display: grid;
+  grid-template-rows: 24px 56px 1fr 180px;
+  height: 100vh;
+}
+
+/* ============================================================ TOP BAR */
+.topbar {
+  background: var(--topbar-bg);
+  border-bottom: 1px solid #1f2933;
+  color: #9aa7b4;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.topbar::before, .topbar::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 30%;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(120,140,160,0.12) 6px 12px);
+  pointer-events: none;
+}
+.topbar::before { left: 0; }
+.topbar::after  { right: 0; transform: scaleX(-1); }
+.topbar > * { position: relative; z-index: 1; background: var(--topbar-bg); padding: 0 12px; }
+
+/* ============================================================ COMMAND BAR */
+.cmd {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 260px 1fr auto;
+  align-items: stretch;
+}
+.cmd__brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px;
+  border-right: 1px solid var(--border);
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cmd__brand .live {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; color: var(--cyan); letter-spacing: 0.2em;
+}
+.cmd__brand .live::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 8px var(--cyan);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.cmd__tabs {
+  display: flex; align-items: stretch;
+}
+.cmd__tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 18px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border);
+  position: relative;
+  transition: color 0.15s var(--ease), background 0.15s var(--ease);
+}
+.cmd__tab:hover { color: var(--text); background: var(--panel-2); }
+.cmd__tab.is-active { color: var(--text); background: var(--panel-2); }
+.cmd__tab.is-active::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan-edge);
+}
+.cmd__tab .x { color: var(--text-dim); margin-left: 4px; font-size: 13px; }
+.cmd__actions {
+  display: flex; align-items: stretch;
+  border-left: 1px solid var(--border);
+}
+.cmd__search {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 14px;
+  border-right: 1px solid var(--border);
+  min-width: 260px;
+}
+.cmd__search svg { width: 14px; height: 14px; color: var(--text-dim); flex-shrink: 0; }
+.cmd__search input { flex: 1; font: 500 12px/1 var(--mono); letter-spacing: 0.05em; }
+.cmd__search .kbd {
+  font: 500 10px/1 var(--mono);
+  color: var(--text-dim);
+  border: 1px solid var(--border-2);
+  padding: 3px 5px;
+}
+.cmd__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 16px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border);
+  transition: all 0.15s var(--ease);
+}
+.cmd__btn:last-child { border-right: 0; }
+.cmd__btn:hover { color: var(--text); background: var(--panel-2); }
+.cmd__btn.is-primary { color: var(--cyan); }
+.cmd__btn svg { width: 12px; height: 12px; }
+
+/* ============================================================ MAIN GRID */
+.workspace {
+  display: grid;
+  grid-template-columns: 340px 1fr 380px;
+  min-height: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ============================================================ PANELS */
+.panel {
+  background: var(--panel);
+  display: flex; flex-direction: column;
+  min-height: 0;
+}
+.panel + .panel { border-left: 1px solid var(--border); }
+
+.panel__head {
+  display: flex; align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.panel__tab {
+  padding: 12px 16px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-right: 1px solid var(--border);
+  transition: color 0.15s var(--ease);
+  position: relative;
+}
+.panel__tab:hover { color: var(--text-muted); }
+.panel__tab.is-active { color: var(--cyan); }
+.panel__tab.is-active::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--cyan); box-shadow: 0 0 6px var(--cyan-edge);
+}
+.panel__tab .count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 5px;
+  background: var(--panel-3);
+  color: var(--text-muted);
+  font-size: 9px;
+  border: 1px solid var(--border);
+}
+.panel__tab.is-active .count { color: var(--cyan); border-color: var(--cyan-edge); background: var(--cyan-soft); }
+
+.panel__body { flex: 1; overflow-y: auto; min-height: 0; }
+.panel__foot {
+  border-top: 1px solid var(--border);
+  padding: 8px 14px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+
+/* ============================================================ LEFT: SITES LIST */
+.filters {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 6px;
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.filters .pill {
+  padding: 5px 10px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-2);
+  background: transparent;
+  transition: all 0.15s var(--ease);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.filters .pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+.filters .pill.is-active { color: var(--text); border-color: var(--border-3); background: var(--panel-3); }
+.filters .pill:hover { color: var(--text); }
+.filters .pill .dot.dot--high { background: var(--red); }
+.filters .pill .dot.dot--med  { background: var(--amber); }
+.filters .pill .dot.dot--low  { background: var(--green); }
+
+.site {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s var(--ease);
+  position: relative;
+}
+.site::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: transparent;
+  transition: background 0.12s var(--ease);
+}
+.site:hover { background: var(--panel-2); }
+.site.is-selected { background: var(--panel-2); }
+.site.is-selected::before { background: var(--cyan); box-shadow: 0 0 8px var(--cyan-edge); }
+.site__row1 {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.site__rank {
+  font: 600 10px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+.site__priority {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 7px;
+  font: 700 9px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.site__priority .dot { width: 5px; height: 5px; border-radius: 50%; }
+.site__priority--high { color: var(--red); border: 1px solid var(--red-edge); background: var(--red-soft); }
+.site__priority--high .dot { background: var(--red); box-shadow: 0 0 5px var(--red); }
+.site__priority--med  { color: var(--amber); border: 1px solid var(--amber-edge); background: var(--amber-soft); }
+.site__priority--med .dot { background: var(--amber); box-shadow: 0 0 5px var(--amber); }
+.site__priority--low  { color: var(--green); border: 1px solid var(--green-edge); background: var(--green-soft); }
+.site__priority--low .dot { background: var(--green); box-shadow: 0 0 5px var(--green); }
+
+.site__name {
+  font: 600 13px/1.3 var(--sans);
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.site__domain {
+  font: 400 10px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.site__meter {
+  display: flex; align-items: center; gap: 8px;
+  font: 600 10px/1 var(--mono);
+  color: var(--text-muted);
+}
+.site__meter .bar {
+  flex: 1;
+  height: 4px;
+  background: var(--panel-3);
+  position: relative;
+  overflow: hidden;
+}
+.site__meter .bar > span {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--red) 0%, var(--amber) 50%, var(--green) 100%);
+  background-size: 200px 100%;
+}
+.site__signals {
+  display: flex; gap: 3px; margin-top: 8px;
+}
+.site__signals .s {
+  flex: 1;
+  height: 3px;
+  background: var(--panel-3);
+}
+.site__signals .s.on { background: var(--cyan); box-shadow: 0 0 4px var(--cyan-edge); }
+.site__signals .s.off { background: var(--red-soft); }
+
+/* ============================================================ STAGE (CENTER) */
+.stage {
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.stage__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.stage__title {
+  display: flex; align-items: center; gap: 14px;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.stage__title .crumb { color: var(--text-muted); }
+.stage__title .crumb + .crumb::before {
+  content: '/'; color: var(--text-faint); margin-right: 14px;
+}
+.stage__legend {
+  display: flex; gap: 14px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.stage__legend .l { display: inline-flex; align-items: center; gap: 6px; }
+.stage__legend .l .d { width: 8px; height: 8px; border-radius: 50%; }
+
+.stage__viz { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+
+/* ============================================================ MAP / CONSTELLATION */
+.map { position: absolute; inset: 0; }
+.map svg { width: 100%; height: 100%; display: block; }
+.map .axis-label {
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  fill: var(--text-dim);
+}
+.map .axis-tick {
+  font: 500 9px/1 var(--mono);
+  fill: var(--text-faint);
+}
+.map .grid-line { stroke: var(--border); stroke-width: 1; }
+.map .grid-ring { stroke: var(--border); stroke-width: 1; fill: none; stroke-dasharray: 2 4; opacity: 0.6; }
+.map .crosshair { stroke: var(--cyan); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.5; }
+.map .quad-label {
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  fill: var(--text-faint);
+}
+.dot { cursor: pointer; transition: filter 0.15s var(--ease); }
+.dot:hover { filter: brightness(1.3); }
+.dot.is-selected { filter: drop-shadow(0 0 6px var(--cyan)); }
+.dot--high   { fill: var(--red);   stroke: var(--red);   stroke-opacity: 0.4; stroke-width: 8; }
+.dot--med    { fill: var(--amber); stroke: var(--amber); stroke-opacity: 0.3; stroke-width: 6; }
+.dot--low    { fill: var(--green); stroke: var(--green); stroke-opacity: 0.3; stroke-width: 6; }
+.dot-label {
+  font: 500 9px/1 var(--mono);
+  letter-spacing: 0.05em;
+  fill: var(--text-muted);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+.dot-label.is-on { opacity: 1; fill: var(--cyan); }
+.sweep {
+  pointer-events: none;
+  animation: sweep 12s linear infinite;
+}
+@keyframes sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.sel-ring {
+  fill: none; stroke: var(--cyan); stroke-width: 1;
+  animation: ringPulse 1.8s ease-out infinite;
+}
+@keyframes ringPulse {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3); }
+}
+
+/* Map tooltip */
+.maptip {
+  position: absolute;
+  background: var(--panel-3);
+  border: 1px solid var(--border-3);
+  padding: 8px 10px;
+  font: 500 11px/1.4 var(--mono);
+  pointer-events: none;
+  display: none;
+  z-index: 5;
+  min-width: 200px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+.maptip.is-on { display: block; }
+.maptip .t-name { color: var(--text); font-weight: 600; margin-bottom: 4px; font-size: 12px; }
+.maptip .t-domain { color: var(--text-dim); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.maptip .t-row { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 10px; padding: 2px 0; letter-spacing: 0.05em; }
+.maptip .t-row span:last-child { color: var(--text); }
+
+/* Stage HUD overlays */
+.stage__hud {
+  position: absolute; pointer-events: none;
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  z-index: 2;
+}
+.stage__hud--tl { top: 14px; left: 14px; }
+.stage__hud--tr { top: 14px; right: 14px; text-align: right; }
+.stage__hud--bl { bottom: 14px; left: 14px; }
+.stage__hud--br { bottom: 14px; right: 14px; text-align: right; }
+.stage__hud .key { color: var(--text-faint); }
+.stage__hud .val { color: var(--cyan); }
+
+/* ============================================================ RIGHT: SITE DETAIL */
+.detail__empty {
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--text-dim);
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.detail__empty svg { width: 48px; height: 48px; opacity: 0.3; margin-bottom: 16px; }
+
+.detail__hero {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.detail__crumbs {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.detail__crumbs .id { color: var(--cyan); }
+.detail__name { font: 700 18px/1.2 var(--sans); margin-bottom: 4px; }
+.detail__domain { font: 500 11px/1 var(--mono); color: var(--text-muted); letter-spacing: 0.05em; }
+
+.detail__score {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.ring { width: 96px; height: 96px; position: relative; }
+.ring svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.ring .track { fill: none; stroke: var(--panel-3); stroke-width: 6; }
+.ring .fill { fill: none; stroke-width: 6; stroke-linecap: butt; transition: stroke-dashoffset 0.6s var(--ease); }
+.ring__label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring__num { font: 800 26px/1 var(--sans); }
+.ring__den { font: 500 9px/1 var(--mono); color: var(--text-dim); letter-spacing: 0.15em; margin-top: 2px; }
+
+.score-meta { display: flex; flex-direction: column; gap: 6px; }
+.score-meta .row {
+  display: flex; justify-content: space-between; align-items: center;
+  font: 500 10px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.score-meta .row .v { color: var(--text); font-weight: 600; }
+.score-meta .priority {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px;
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.score-meta .priority .dot { width: 6px; height: 6px; border-radius: 50%; }
+.score-meta .priority--high { color: var(--red); border: 1px solid var(--red-edge); background: var(--red-soft); }
+.score-meta .priority--med  { color: var(--amber); border: 1px solid var(--amber-edge); background: var(--amber-soft); }
+.score-meta .priority--low  { color: var(--green); border: 1px solid var(--green-edge); background: var(--green-soft); }
+.score-meta .priority--high .dot { background: var(--red); box-shadow: 0 0 5px var(--red); }
+.score-meta .priority--med .dot  { background: var(--amber); box-shadow: 0 0 5px var(--amber); }
+.score-meta .priority--low .dot  { background: var(--green); box-shadow: 0 0 5px var(--green); }
+
+.detail__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.detail__tab {
+  padding: 10px 14px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-right: 1px solid var(--border);
+  position: relative;
+  transition: color 0.15s var(--ease);
+}
+.detail__tab:hover { color: var(--text-muted); }
+.detail__tab.is-active { color: var(--cyan); }
+.detail__tab.is-active::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--cyan); box-shadow: 0 0 6px var(--cyan-edge);
+}
+
+.detail__tabbody { padding: 14px 18px; }
+.detail__tabbody h4 {
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 12px 0 8px;
+}
+.detail__tabbody h4:first-child { margin-top: 0; }
+
+/* Signals list */
+.sig {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font: 500 11px/1 var(--mono);
+}
+.sig:last-child { border-bottom: 0; }
+.sig .led {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--text-faint);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.sig.is-on .led  { background: var(--cyan); box-shadow: 0 0 0 2px var(--bg), 0 0 6px var(--cyan-edge); }
+.sig.is-warn .led{ background: var(--amber); box-shadow: 0 0 0 2px var(--bg), 0 0 6px var(--amber-edge); }
+.sig.is-bad .led { background: var(--red); box-shadow: 0 0 0 2px var(--bg), 0 0 6px var(--red-edge); }
+.sig .label { color: var(--text); letter-spacing: 0.05em; }
+.sig .val { color: var(--text-muted); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Vendor visibility grid */
+.vendors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.vendor {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vendor .name { color: var(--text); }
+.vendor .stat { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; }
+.vendor .stat .dot { width: 6px; height: 6px; border-radius: 50%; }
+.vendor.v-on    .stat { color: var(--cyan); }
+.vendor.v-on    .stat .dot { background: var(--cyan); box-shadow: 0 0 4px var(--cyan-edge); }
+.vendor.v-part  .stat { color: var(--amber); }
+.vendor.v-part  .stat .dot { background: var(--amber); }
+.vendor.v-off   .stat { color: var(--red); }
+.vendor.v-off   .stat .dot { background: var(--red); box-shadow: 0 0 4px var(--red-edge); }
+
+/* Action items */
+.action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border-3);
+  margin-bottom: 8px;
+}
+.action--high { border-left-color: var(--red); }
+.action--med  { border-left-color: var(--amber); }
+.action--low  { border-left-color: var(--cyan); }
+.action__seq {
+  font: 700 10px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+  padding-top: 2px;
+}
+.action__title { font: 600 12px/1.3 var(--sans); margin-bottom: 4px; }
+.action__cat   { font: 600 9px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.action__meta {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  font: 500 9px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.action__meta .impact--high { color: var(--red); }
+.action__meta .impact--med  { color: var(--amber); }
+.action__meta .impact--low  { color: var(--green); }
+
+/* Snippet block */
+.snippet {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font: 500 11px/1.55 var(--mono);
+  position: relative;
+}
+.snippet__head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--panel);
+}
+.snippet__head .copy {
+  font: 600 10px/1 var(--mono);
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid var(--cyan-edge);
+  transition: all 0.15s var(--ease);
+}
+.snippet__head .copy:hover { background: var(--cyan-soft); }
+.snippet__head .copy.copied { background: var(--cyan); color: var(--bg); }
+.snippet__body {
+  padding: 12px;
+  max-height: 260px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+.snippet__subj {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font: 600 11px/1.3 var(--mono);
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+/* Changes / watchdog tab */
+.changes__hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.changes__hdr .win { color: var(--cyan); }
+.changes__hdr .delta { color: var(--text); }
+.changes__hdr .delta.up   { color: var(--green); }
+.changes__hdr .delta.down { color: var(--red); }
+.changes__empty {
+  padding: 18px;
+  border: 1px dashed var(--border-2);
+  background: var(--panel-2);
+  color: var(--text-muted);
+  font: 500 11px/1.5 var(--mono);
+  text-align: center;
+}
+.changes__empty .ico {
+  font: 700 9px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.25em;
+  display: block;
+  margin-bottom: 6px;
+}
+.chg {
+  display: grid;
+  grid-template-columns: 4px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 0;
+  margin-bottom: 6px;
+  position: relative;
+}
+.chg__sev {
+  align-self: stretch;
+  width: 3px;
+}
+.chg__sev.major   { background: var(--red);   box-shadow: 0 0 8px var(--red-edge); }
+.chg__sev.notable { background: var(--amber); box-shadow: 0 0 8px var(--amber-edge); }
+.chg__sev.info    { background: var(--text-dim); }
+.chg__body {
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 0;
+}
+.chg__label {
+  font: 600 12px/1.3 var(--sans);
+  color: var(--text);
+}
+.chg__sum {
+  font: 500 10px/1.4 var(--mono);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chg__cat {
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  padding: 4px 6px;
+  border: 1px solid var(--cyan-edge);
+  background: var(--cyan-soft);
+  white-space: nowrap;
+}
+
+/* ============================================================ FOOTER STRIP */
+.footstrip {
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: 240px 1fr 380px;
+  min-height: 0;
+}
+.footstrip__kpis {
+  padding: 14px;
+  border-right: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.kpi {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+.kpi__label {
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.kpi__value {
+  font: 800 22px/1 var(--sans);
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.kpi__value .unit { font-size: 11px; color: var(--text-muted); margin-left: 2px; font-weight: 500; }
+.kpi__delta {
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.kpi__delta.up { color: var(--green); }
+.kpi__delta.down { color: var(--red); }
+
+.footstrip__hist {
+  padding: 14px 18px;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  min-height: 0;
+}
+.footstrip__hist h5 {
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  display: flex; justify-content: space-between;
+}
+.footstrip__hist h5 .meta { color: var(--text-faint); font-weight: 500; }
+.histo { flex: 1; display: flex; align-items: flex-end; gap: 3px; }
+.histo .bar {
+  flex: 1;
+  background: var(--panel-3);
+  position: relative;
+  min-height: 2px;
+  border-top: 1px solid var(--border-3);
+  transition: filter 0.15s var(--ease);
+}
+.histo .bar.high { background: var(--red-soft); border-top-color: var(--red); }
+.histo .bar.med  { background: var(--amber-soft); border-top-color: var(--amber); }
+.histo .bar.low  { background: var(--green-soft); border-top-color: var(--green); }
+.histo .bar:hover { filter: brightness(1.4); }
+.histo .bar .v {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  font: 600 9px/1 var(--mono); color: var(--text-muted);
+}
+.histo-axis {
+  display: flex; justify-content: space-between;
+  margin-top: 6px;
+  font: 500 9px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.footstrip__feed {
+  padding: 14px;
+  display: flex; flex-direction: column;
+  min-height: 0;
+}
+.footstrip__feed h5 {
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+  flex-shrink: 0;
+}
+.footstrip__feed h5::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 6px var(--cyan-edge);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.feed { flex: 1; overflow-y: auto; }
+.feed__item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font: 500 10px/1.35 var(--mono);
+}
+.feed__item:last-child { border-bottom: 0; }
+.feed__item .ts { color: var(--text-faint); letter-spacing: 0.05em; }
+.feed__item .msg { color: var(--text-muted); }
+.feed__item .msg b { color: var(--text); font-weight: 600; }
+.feed__item .msg .sev { color: var(--amber); font-weight: 600; }
+.feed__item .msg .sev--high { color: var(--red); font-weight: 600; }
+
+/* ============================================================ PRINT */
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  body { background: white; color: black; overflow: visible; height: auto; }
+  .topbar, .cmd, .panel--left, .stage, .footstrip, .detail__tabs { display: none !important; }
+  .app { display: block; height: auto; }
+  .workspace { display: block; }
+  .panel--right { border: 0; background: white; color: black; }
+  .panel--right * { background: transparent !important; color: black !important; border-color: #ddd !important; }
+  .snippet__body { max-height: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span>AI READINESS // DASHBOARD</span>
+    <span>PUBLIC SIGNALS ONLY</span>
+    <span>__BRAND_LINE__</span>
+  </div>
+
+  <!-- COMMAND BAR -->
+  <header class="cmd">
+    <div class="cmd__brand">
+      <span class="live">SCAN</span>
+      <span>GAMBIT // __REPORT_LABEL__</span>
+    </div>
+    <nav class="cmd__tabs">
+      <button class="cmd__tab is-active">
+        <span>Cohort Overview</span>
+        <span class="x">×</span>
+      </button>
+    </nav>
+    <div class="cmd__actions">
+      <div class="cmd__search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg>
+        <input id="search" placeholder="Search sites…" />
+        <span class="kbd">/</span>
+      </div>
+      <button class="cmd__btn" onclick="exportCSV()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m0 0L5 7m3 3 3-3M2 14h12"/></svg>
+        Export
+      </button>
+      <button class="cmd__btn is-primary" onclick="window.print()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6V2h8v4M4 13h8v3H4zM2 6h12v6H2z"/></svg>
+        Print
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT: SITES -->
+    <aside class="panel panel--left">
+      <div class="panel__head">
+        <button class="panel__tab is-active">Sites <span class="count" id="count-sites">0</span></button>
+      </div>
+      <div class="filters">
+        <button class="pill is-active" data-filter="all">All</button>
+        <button class="pill" data-filter="High"><span class="dot dot--high"></span>Critical Gap</button>
+        <button class="pill" data-filter="Medium"><span class="dot dot--med"></span>Needs Work</button>
+        <button class="pill" data-filter="Low"><span class="dot dot--low"></span>AI-Ready</button>
+      </div>
+      <div class="panel__body" id="site-list"></div>
+      <div class="panel__foot">
+        <span>Cohort: <span style="color:var(--text)">__COHORT_LABEL__</span></span>
+        <span id="site-count">0 / 0</span>
+      </div>
+    </aside>
+
+    <!-- CENTER: STAGE -->
+    <section class="panel stage">
+      <div class="stage__head">
+        <div class="stage__title">
+          <span class="crumb">COHORT</span>
+          <span class="crumb">AI READINESS MAP</span>
+        </div>
+        <div class="stage__legend">
+          <span class="l"><span class="d" style="background:var(--red);box-shadow:0 0 6px var(--red)"></span>Critical Gap</span>
+          <span class="l"><span class="d" style="background:var(--amber);box-shadow:0 0 6px var(--amber)"></span>Needs Work</span>
+          <span class="l"><span class="d" style="background:var(--green);box-shadow:0 0 6px var(--green)"></span>AI-Ready / Best-in-Class</span>
+        </div>
+      </div>
+      <div class="stage__viz">
+        <div class="map" id="map"></div>
+        <div class="maptip" id="maptip"></div>
+        <div class="stage__hud stage__hud--tl">
+          <div><span class="key">SIG / </span><span class="val">DISCOVERY</span></div>
+          <div><span class="key">SCAN / </span><span class="val">__GEN_DATE__</span></div>
+        </div>
+        <div class="stage__hud stage__hud--tr">
+          <div><span class="key">N = </span><span class="val" id="hud-n">0</span></div>
+          <div><span class="key">AVG = </span><span class="val" id="hud-mu">0</span></div>
+        </div>
+        <div class="stage__hud stage__hud--br">
+          <div>Click a site for detail · ESC deselects</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: SITE DETAIL -->
+    <aside class="panel panel--right" id="site-detail">
+      <div class="panel__head">
+        <button class="panel__tab is-active">Site detail</button>
+      </div>
+      <div class="panel__body" id="detail-body">
+        <div class="detail__empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>
+          </svg>
+          <div>Select a site<br/>from the cohort map</div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER STRIP -->
+  <footer class="footstrip">
+    <div class="footstrip__kpis">
+      <div class="kpi">
+        <div class="kpi__label">AVG SCORE</div>
+        <div class="kpi__value" id="kpi-avg">0<span class="unit">/100</span></div>
+        <div class="kpi__delta" id="kpi-avg-d"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">llms.txt</div>
+        <div class="kpi__value" id="kpi-llms">0<span class="unit">%</span></div>
+        <div class="kpi__delta" id="kpi-llms-d"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">BLOCKS ALL AI</div>
+        <div class="kpi__value" id="kpi-blocks">0<span class="unit">%</span></div>
+        <div class="kpi__delta" id="kpi-blocks-d"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">HIGH PRIORITY</div>
+        <div class="kpi__value" id="kpi-high">0</div>
+        <div class="kpi__delta" id="kpi-high-d"></div>
+      </div>
+    </div>
+    <div class="footstrip__hist">
+      <h5>Score Distribution <span class="meta">10-PT BINS · 0 → 100</span></h5>
+      <div class="histo" id="histo"></div>
+      <div class="histo-axis">
+        <span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span>
+      </div>
+    </div>
+    <div class="footstrip__feed">
+      <h5>Top Gaps</h5>
+      <div class="feed" id="feed"></div>
+    </div>
+<!--GAMBIT_REPORT_FOOTER-->
+    <div style="display:flex;align-items:center;justify-content:flex-end;padding:0 16px;border-top:1px solid var(--border);margin-top:8px;padding-top:8px;">
+      <a href="https://enkilabs.io" target="_blank" rel="noopener"
+         style="font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+                color:var(--text-faint);text-decoration:none;opacity:.5;transition:opacity .2s;"
+         onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='.5'">
+        Powered by Gambit · enkilabs.io
+      </a>
+    </div>
+<!--/GAMBIT_REPORT_FOOTER-->
+  </footer>
+
+</div>
+
+<script>
+/* ===== DATA ===== */
+const DATA    = __DATA__;
+const STATS   = __STATS__;
+const VENDORS = __VENDORS__;
+const HISTORY = __HISTORY__;
+
+let activeFilter = 'all';
+let activeDomain = null;
+let activeDetailTab = 'signals';
+
+const $ = sel => document.querySelector(sel);
+const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+/* ===== HELPERS ===== */
+function priorityClass(p) {
+  if (!p) return 'low';
+  if (p === 'Critical Gap') return 'high';
+  if (p === 'Needs Work')   return 'med';
+  return 'low'; // AI-Ready, Best-in-Class
+}
+function discoverySignal(r) {
+  let s = 0;
+  if (r.has_llms_txt) s += 30;
+  if (r.has_llms_full_txt) s += 10;
+  if (r.has_sitemap) s += 15;
+  if (r.has_schema_org) s += 20;
+  if (r.has_og_tags) s += 15;
+  if (r.has_meta_description) s += 10;
+  return Math.min(100, s);
+}
+// Share of AI crawlers robots.txt allows, or null when that is unknown (the
+// robots check failed or never succeeded, or the site was unreachable).
+function crawlerAccess(r) {
+  const gaps = [...(r.failed_checks || []), ...(r.unknown_checks || [])];
+  if (r.error || gaps.includes('robots')) return null;
+  const total = (r.allowed_ai_bots?.length || 0) + (r.blocked_ai_bots?.length || 0);
+  if (total === 0) return r.has_robots_txt ? null : 100;  // no robots.txt: crawlers default to allowed
+  return Math.round(100 * (r.allowed_ai_bots.length / total));
+}
+
+/* ===== KPIs ===== */
+function renderKPIs() {
+  $('#kpi-avg').innerHTML    = `${STATS.avg_score}<span class="unit">/100</span>`;
+  $('#kpi-llms').innerHTML   = `${STATS.llms_txt_pct}<span class="unit">%</span>`;
+  $('#kpi-blocks').innerHTML = `${STATS.blocks_all_pct}<span class="unit">%</span>`;
+  $('#kpi-high').textContent = STATS.high;
+
+  const avg = STATS.avg_score;
+  $('#kpi-avg-d').textContent  = avg < 40 ? 'LOW' : avg < 60 ? 'MIDDLE' : 'HIGH';
+  $('#kpi-avg-d').className    = 'kpi__delta ' + (avg < 40 ? 'down' : avg >= 60 ? 'up' : '');
+  $('#kpi-llms-d').textContent = STATS.llms_txt_pct < 5 ? 'NEAR-ZERO' : STATS.llms_txt_pct < 25 ? 'EARLY' : 'WIDESPREAD';
+  $('#kpi-llms-d').className   = 'kpi__delta ' + (STATS.llms_txt_pct < 5 ? 'down' : 'up');
+  $('#kpi-blocks-d').textContent = STATS.blocks_all_pct > 30 ? 'MOSTLY BLOCKED' : STATS.blocks_all_pct > 10 ? 'SOME BLOCKING' : 'MOSTLY OPEN';
+  $('#kpi-blocks-d').className   = 'kpi__delta ' + (STATS.blocks_all_pct > 30 ? 'down' : 'up');
+  $('#kpi-high-d').textContent = `${Math.round(100 * STATS.high / STATS.total)}% OF COHORT`;
+  $('#kpi-high-d').className   = 'kpi__delta down';
+
+  $('#hud-n').textContent = STATS.total;
+  $('#hud-mu').textContent = STATS.avg_score;
+}
+
+/* ===== HISTOGRAM ===== */
+function renderHisto() {
+  const bins = Array(10).fill(0);
+  DATA.forEach(r => {
+    const i = Math.min(9, Math.floor(r.ai_readiness_score / 10));
+    bins[i]++;
+  });
+  const max = Math.max(...bins, 1);
+  const root = $('#histo');
+  root.innerHTML = '';
+  bins.forEach((n, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar ' + (i < 4 ? 'high' : i < 7 ? 'med' : 'low');
+    bar.style.height = `${Math.max(2, (n / max) * 85)}%`;
+    bar.title = `${i*10}-${(i+1)*10}: ${n} site${n===1?'':'s'}`;
+    if (n > 0) bar.innerHTML = `<span class="v">${n}</span>`;
+    root.appendChild(bar);
+  });
+}
+
+/* ===== TARGETS LIST ===== */
+function renderTargets() {
+  const q = ($('#search').value || '').toLowerCase().trim();
+  const list = DATA.filter(r => {
+    if (activeFilter !== 'all') {
+      const p = priorityClass(r.priority);
+      if (activeFilter === 'High' && p !== 'high') return false;
+      if (activeFilter === 'Medium' && p !== 'med') return false;
+      if (activeFilter === 'Low' && p !== 'low') return false;
+    }
+    if (q && !r.company_name.toLowerCase().includes(q) && !r.domain.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const root = $('#site-list');
+  root.innerHTML = '';
+  list.forEach((r, i) => {
+    const pc = priorityClass(r.priority);
+    const score = r.ai_readiness_score;
+    const signals = [
+      r.has_llms_txt, r.has_robots_txt, r.has_sitemap,
+      r.has_schema_org, r.has_og_tags, r.has_meta_description
+    ];
+    const row = document.createElement('div');
+    row.className = 'site' + (r.domain === activeDomain ? ' is-selected' : '');
+    row.dataset.domain = r.domain;
+    row.innerHTML = `
+      <div class="site__row1">
+        <span class="site__rank">#${String(DATA.indexOf(r)+1).padStart(3,'0')}</span>
+        <span class="site__priority site__priority--${pc}"><span class="dot"></span>${escapeHTML(r.priority || 'Unknown')}</span>
+      </div>
+      <div class="site__name">${escapeHTML(r.company_name)}</div>
+      <div class="site__domain">${escapeHTML(r.domain)}</div>
+      <div class="site__meter">
+        <span class="bar"><span style="width:${score}%"></span></span>
+        <span>${score}</span>
+      </div>
+      <div class="site__signals">
+        ${signals.map(s => `<span class="s ${s ? 'on' : 'off'}"></span>`).join('')}
+      </div>
+    `;
+    row.onclick = () => selectTarget(r.domain);
+    root.appendChild(row);
+  });
+
+  $('#count-sites').textContent = list.length;
+  $('#site-count').textContent = `${list.length} / ${DATA.length}`;
+}
+
+/* ===== MAP ===== */
+function renderMap() {
+  const root = $('#map');
+  const W = root.clientWidth || 800;
+  const H = root.clientHeight || 500;
+  const PAD = { l: 80, r: 60, t: 50, b: 60 };
+  const innerW = W - PAD.l - PAD.r;
+  const innerH = H - PAD.t - PAD.b;
+
+  const x = v => PAD.l + (v / 100) * innerW;
+  const y = v => PAD.t + (1 - v / 100) * innerH;
+
+  // Sites whose crawler access is unknown are left off the chart, not drawn at 100%.
+  const points = DATA.filter(r => crawlerAccess(r) !== null).map((r, i) => ({
+    r,
+    x: crawlerAccess(r),
+    y: discoverySignal(r),
+    jx: ((i * 13) % 7 - 3) * 0.9,
+    jy: ((i * 17) % 9 - 4) * 0.7,
+  }));
+
+  const gridX = [0, 25, 50, 75, 100];
+  const gridY = [0, 25, 50, 75, 100];
+
+  const cx = PAD.l + innerW / 2;
+  const cy = PAD.t + innerH / 2;
+  const sweepRadius = Math.max(0, Math.min(innerW, innerH) / 2);
+
+  const active = points.find(p => p.r.domain === activeDomain);
+
+  const dotSvg = points.map(p => {
+    const pc = priorityClass(p.r.priority);
+    const cls = `dot dot--${pc}` + (p.r.domain === activeDomain ? ' is-selected' : '');
+    const rad = pc === 'high' ? 5 : pc === 'med' ? 4.5 : 4;
+    return `
+      <g data-domain="${escapeHTML(p.r.domain)}" class="dot-g">
+        <circle class="${cls}" cx="${x(p.x + p.jx)}" cy="${y(p.y + p.jy)}" r="${rad}"></circle>
+        <text class="dot-label ${p.r.domain === activeDomain ? 'is-on' : ''}"
+              x="${x(p.x + p.jx) + 9}" y="${y(p.y + p.jy) + 3}">${escapeHTML(p.r.company_name.split(' ')[0].toUpperCase())}</text>
+      </g>`;
+  }).join('');
+
+  const selRingSvg = active ? `
+    <circle class="sel-ring" cx="${x(active.x + active.jx)}" cy="${y(active.y + active.jy)}" r="8" style="transform-origin:${x(active.x + active.jx)}px ${y(active.y + active.jy)}px"></circle>
+  ` : '';
+
+  const xhairSvg = active ? `
+    <line class="crosshair" x1="${PAD.l}" y1="${y(active.y + active.jy)}" x2="${W - PAD.r}" y2="${y(active.y + active.jy)}"/>
+    <line class="crosshair" x1="${x(active.x + active.jx)}" y1="${PAD.t}" x2="${x(active.x + active.jx)}" y2="${H - PAD.b}"/>
+  ` : '';
+
+  root.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="sweepGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+          <stop offset="0%" stop-color="rgba(77,214,255,0.0)"/>
+          <stop offset="80%" stop-color="rgba(77,214,255,0.12)"/>
+          <stop offset="100%" stop-color="rgba(77,214,255,0.5)"/>
+        </linearGradient>
+      </defs>
+
+      ${gridX.map(v => `<line class="grid-line" x1="${x(v)}" y1="${PAD.t}" x2="${x(v)}" y2="${H - PAD.b}"/>`).join('')}
+      ${gridY.map(v => `<line class="grid-line" x1="${PAD.l}" y1="${y(v)}" x2="${W - PAD.r}" y2="${y(v)}"/>`).join('')}
+
+      ${[0.25, 0.5, 0.75, 1].map(f => `<circle class="grid-ring" cx="${cx}" cy="${cy}" r="${sweepRadius * f * 0.95}"/>`).join('')}
+
+      <g class="sweep" style="transform-origin:${cx}px ${cy}px">
+        <path d="M ${cx} ${cy}
+                 L ${cx + sweepRadius} ${cy}
+                 A ${sweepRadius} ${sweepRadius} 0 0 0 ${cx + sweepRadius * Math.cos(Math.PI/6)} ${cy - sweepRadius * Math.sin(Math.PI/6)}
+                 Z"
+              fill="url(#sweepGrad)"/>
+      </g>
+
+      <text class="quad-label" x="${PAD.l + 8}" y="${PAD.t + 18}">BLOCKED</text>
+      <text class="quad-label" text-anchor="end" x="${W - PAD.r - 8}" y="${PAD.t + 18}">DISCOVERABLE</text>
+      <text class="quad-label" x="${PAD.l + 8}" y="${H - PAD.b - 8}">LOW SIGNAL</text>
+      <text class="quad-label" text-anchor="end" x="${W - PAD.r - 8}" y="${H - PAD.b - 8}">OPEN</text>
+
+      ${gridX.map(v => `<text class="axis-tick" text-anchor="middle" x="${x(v)}" y="${H - PAD.b + 16}">${v}</text>`).join('')}
+      ${gridY.map(v => `<text class="axis-tick" text-anchor="end" x="${PAD.l - 8}" y="${y(v) + 3}">${v}</text>`).join('')}
+
+      <text class="axis-label" text-anchor="middle" x="${PAD.l + innerW/2}" y="${H - 14}">CRAWLER ACCESS  →</text>
+      <text class="axis-label" transform="translate(22,${PAD.t + innerH/2}) rotate(-90)" text-anchor="middle">DISCOVERY SIGNAL  →</text>
+
+      ${xhairSvg}
+      ${selRingSvg}
+      ${dotSvg}
+    </svg>
+  `;
+
+  root.querySelectorAll('.dot-g').forEach(g => {
+    const domain = g.dataset.domain;
+    const rec = DATA.find(d => d.domain === domain);
+    g.addEventListener('mouseenter', e => showTip(e, rec));
+    g.addEventListener('mousemove', e => moveTip(e));
+    g.addEventListener('mouseleave', () => hideTip());
+    g.addEventListener('click', () => selectTarget(domain));
+  });
+}
+
+/* ===== TOOLTIP ===== */
+function showTip(e, r) {
+  const tip = $('#maptip');
+  tip.innerHTML = `
+    <div class="t-name">${escapeHTML(r.company_name)}</div>
+    <div class="t-domain">${escapeHTML(r.domain)}</div>
+    <div class="t-row"><span>SCORE</span><span>${r.ai_readiness_score} / 100</span></div>
+    <div class="t-row"><span>PRIORITY</span><span>${escapeHTML(r.priority || '-')}</span></div>
+    <div class="t-row"><span>llms.txt</span><span>${r.has_llms_txt ? 'YES' : 'NO'}</span></div>
+    <div class="t-row"><span>POLICY</span><span>${escapeHTML(r.robots_ai_policy || 'unknown')}</span></div>
+  `;
+  tip.classList.add('is-on');
+  moveTip(e);
+}
+function moveTip(e) {
+  const tip = $('#maptip');
+  const stage = document.querySelector('.stage__viz').getBoundingClientRect();
+  const x = e.clientX - stage.left + 14;
+  const y = e.clientY - stage.top + 14;
+  const tipW = 220;
+  const tipH = 140;
+  tip.style.left = (x + tipW > stage.width ? x - tipW - 28 : x) + 'px';
+  tip.style.top = (y + tipH > stage.height ? y - tipH - 28 : y) + 'px';
+}
+function hideTip() { $('#maptip').classList.remove('is-on'); }
+
+/* ===== SITE DETAIL PANEL ===== */
+function selectTarget(domain) {
+  activeDomain = domain;
+  renderTargets();
+  renderMap();
+  renderDetail();
+  const el = document.querySelector(`.site[data-domain="${CSS.escape(domain)}"]`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderDetail() {
+  const r = DATA.find(d => d.domain === activeDomain);
+  const body = $('#detail-body');
+  if (!r) {
+    body.innerHTML = `
+      <div class="detail__empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
+          <path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>
+        </svg>
+        <div>Select a site<br/>from the cohort map</div>
+      </div>`;
+    return;
+  }
+
+  const pc = priorityClass(r.priority);
+  const score = r.ai_readiness_score;
+  const circ = 2 * Math.PI * 42;
+  const offset = circ - (score / 100) * circ;
+  const ringColor = pc === 'high' ? 'var(--red)' : pc === 'med' ? 'var(--amber)' : 'var(--green)';
+
+  const sigRow = (cond, label, val) => {
+    const cls = cond === true ? 'is-on' : cond === false ? 'is-bad' : 'is-warn';
+    return `<div class="sig ${cls}"><span class="led"></span><span class="label">${escapeHTML(label)}</span><span class="val">${escapeHTML(val)}</span></div>`;
+  };
+
+  const vis = r.ai_visibility || {};
+  const vendorHTML = VENDORS.map(v => {
+    const state = vis[v] || 'unknown';
+    const cls = state === 'visible' ? 'v-on' : state === 'partial' ? 'v-part' : state === 'blocked' ? 'v-off' : 'v-part';
+    const lab = state === 'visible' ? 'ALLOWED' : state === 'partial' ? 'PARTIAL' : state === 'blocked' ? 'BLOCKED' : 'UNKNOWN';
+    return `<div class="vendor ${cls}"><span class="name">${escapeHTML(v)}</span><span class="stat"><span class="dot"></span>${lab}</span></div>`;
+  }).join('');
+
+  const actions = (r.recommended_actions || []).slice(0, 5);
+  const actionHTML = actions.map((a, i) => {
+    const ip = (a.impact || 'low').toLowerCase();
+    return `<div class="action action--${ip}">
+      <div class="action__seq">${String(i+1).padStart(2,'0')}</div>
+      <div>
+        <div class="action__cat">${escapeHTML(a.category || '')}</div>
+        <div class="action__title">${escapeHTML(a.fix || '')}</div>
+        <div class="action__meta">
+          <span class="impact--${ip}">IMPACT · ${escapeHTML(a.impact || '-').toUpperCase()}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || `<div class="detail__empty" style="padding:24px 0">No gaps found</div>`;
+
+  // Hiring signal (sourced from public ATS boards)
+  const jobs = r.job_postings || [];
+  const jobCount = r.job_count || 0;
+  // null/undefined = UNKNOWN (source carries no dates), which is a different
+  // claim from 0 ("a dated board showed no recent postings"). Do not coalesce.
+  const velocityRaw = r.hiring_velocity_30d;
+  const velocityKnown = typeof velocityRaw === 'number';
+  const velocity = velocityKnown ? velocityRaw : null;
+  const lowConfidence = (r.hiring_confidence || '') === 'low';
+  const atsProvider = r.ats_provider || '';
+  const hiringFailed = (r.failed_checks || []).includes('hiring');
+  // A Map, so a department called "__proto__" or "constructor" is counted like any other.
+  const deptCounts = new Map();
+  jobs.forEach(j => {
+    const d = (j.department || '').trim() || 'Unspecified';
+    deptCounts.set(d, (deptCounts.get(d) || 0) + 1);
+  });
+  const topDepts = [...deptCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const recentRoles = jobs.slice()
+    .filter(j => j.posted_at)
+    .sort((a, b) => (b.posted_at || '').localeCompare(a.posted_at || ''))
+    .slice(0, 8);
+  const providerLabel = atsProvider === 'careers_page' ? 'CAREERS PAGE'
+    : atsProvider === 'schema_jobposting' ? 'SCHEMA.ORG'
+    : (atsProvider ? atsProvider.toUpperCase() : 'NONE');
+
+  const llms = r.llms_txt_starter || '';
+  const llmsText = JSON.stringify(llms);
+
+  // Watchdog history for this site
+  const siteChanges = ((HISTORY && HISTORY.by_domain) ? HISTORY.by_domain[r.domain] : null) || [];
+  const siteChangeCount = siteChanges.length;
+  // The Changes tab only exists when this report was built with a baseline
+  // (the demo, or a run with history). A plain audit has none, so it is hidden.
+  const hasHistory = !!(HISTORY && HISTORY.baseline_date);
+  const sevOrder = { major: 0, notable: 1, info: 2 };
+  const sortedChanges = siteChanges.slice().sort((a, b) =>
+    (sevOrder[a.severity] ?? 9) - (sevOrder[b.severity] ?? 9)
+  );
+  const changesHTML = (() => {
+    if (!hasHistory) return '';
+    const win = `${HISTORY.baseline_date} → ${HISTORY.current_date}`;
+    if (!sortedChanges.length) {
+      return `
+        <div class="changes__hdr">
+          <span class="win">${escapeHTML(win)}</span>
+          <span>STABLE</span>
+        </div>
+        <div class="changes__empty">
+          <span class="ico">// NO CHANGE</span>
+          This site was unchanged across the watch window.
+        </div>`;
+    }
+    // Header summary: net score delta if any score change events were captured
+    const scoreEv = sortedChanges.find(e => e.extra && typeof e.extra.delta === 'number');
+    let deltaHTML = '';
+    if (scoreEv) {
+      const d = scoreEv.extra.delta;
+      const cls = d > 0 ? 'up' : (d < 0 ? 'down' : '');
+      const sign = d > 0 ? '+' : '';
+      deltaHTML = `<span class="delta ${cls}">SCORE ${sign}${d}</span>`;
+    } else {
+      deltaHTML = `<span class="delta">${sortedChanges.length} EVENT${sortedChanges.length === 1 ? '' : 'S'}</span>`;
+    }
+    const rows = sortedChanges.map(e => `
+      <div class="chg">
+        <div class="chg__sev ${["major","notable","info"].includes(e.severity) ? e.severity : "info"}"></div>
+        <div class="chg__body">
+          <div class="chg__label">${escapeHTML(e.label || e.type)}</div>
+          <div class="chg__sum">${escapeHTML(e.summary || '')}</div>
+        </div>
+        <div class="chg__cat">${escapeHTML(e.category || '')}</div>
+      </div>`).join('');
+    return `
+      <div class="changes__hdr">
+        <span class="win">${escapeHTML(win)}</span>
+        ${deltaHTML}
+      </div>
+      ${rows}`;
+  })();
+
+  body.innerHTML = `
+    <div class="detail__hero">
+      <div class="detail__crumbs">
+        <span>Site detail</span>
+        <span class="id">#${String(DATA.indexOf(r)+1).padStart(3,'0')}</span>
+      </div>
+      <div class="detail__name">${escapeHTML(r.company_name)}</div>
+      <div class="detail__domain">${escapeHTML(r.domain)}</div>
+    </div>
+    <div class="detail__score">
+      <div class="ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="42"/>
+          <circle class="fill" cx="50" cy="50" r="42"
+            stroke="${ringColor}"
+            stroke-dasharray="${circ}"
+            stroke-dashoffset="${offset}"/>
+        </svg>
+        <div class="ring__label">
+          <span class="ring__num" style="color:${ringColor}">${score}</span>
+          <span class="ring__den">/ 100</span>
+        </div>
+      </div>
+      <div class="score-meta">
+        <div class="row"><span>Priority</span>
+          <span class="priority priority--${pc}"><span class="dot"></span>${escapeHTML(r.priority || '-')}</span>
+        </div>
+        <div class="row"><span>Cohort Rank</span><span class="v">#${DATA.indexOf(r)+1} of ${DATA.length}</span></div>
+        <div class="row"><span>Crawler Access</span><span class="v">${crawlerAccess(r) === null ? 'UNKNOWN' : crawlerAccess(r) + '%'}</span></div>
+        <div class="row" title="Dashboard-only index of discovery files and markup, separate from the 0-100 readiness score"><span>Discovery Sig.</span><span class="v">${discoverySignal(r)}/100</span></div>
+        <div class="row"><span>Status</span><span class="v" style="color:${ringColor}">${r.error ? (String(r.error).startsWith('Refused') ? 'REFUSED' : 'UNREACHABLE') : 'SCANNED'}</span></div>
+        ${r.error ? `<div class="row" style="align-items:flex-start;"><span></span><span class="v" style="white-space:normal;letter-spacing:normal;text-transform:none;word-break:break-word;font-weight:500;">${escapeHTML(r.error)}</span></div>` : ''}
+      </div>
+    </div>
+
+    <div class="detail__tabs">
+      <button class="detail__tab ${activeDetailTab==='signals'?'is-active':''}" onclick="setDetailTab('signals')">Signals</button>
+      <button class="detail__tab ${activeDetailTab==='vendors'?'is-active':''}" onclick="setDetailTab('vendors')">Vendors</button>
+      <button class="detail__tab ${activeDetailTab==='actions'?'is-active':''}" onclick="setDetailTab('actions')">Actions</button>
+      <button class="detail__tab ${activeDetailTab==='hiring'?'is-active':''}" onclick="setDetailTab('hiring')">Hiring${jobCount > 0 ? ` · ${jobCount}` : ''}</button>
+      <button class="detail__tab ${activeDetailTab==='llms'?'is-active':''}" onclick="setDetailTab('llms')">llms.txt</button>
+      ${hasHistory ? `<button class="detail__tab ${activeDetailTab==='changes'?'is-active':''}" onclick="setDetailTab('changes')">Changes${siteChangeCount > 0 ? ` · ${siteChangeCount}` : ''}</button>` : ''}
+    </div>
+    <div class="detail__tabbody">
+      ${activeDetailTab==='signals' ? `
+        <h4>Discovery Signals</h4>
+        ${sigRow(r.has_llms_txt, 'llms.txt', r.has_llms_txt ? `${r.llms_txt_size||0}B` : 'MISSING')}
+        ${sigRow(r.has_llms_full_txt, 'llms-full.txt', r.has_llms_full_txt ? `${r.llms_full_txt_size||0}B` : 'MISSING')}
+        ${sigRow(r.has_sitemap, 'XML Sitemap', r.has_sitemap ? `${r.sitemap_url_count||0}${r.sitemap_truncated ? '+' : ''} ${r.sitemap_kind === 'index' ? 'SITEMAPS (INDEX)' : 'URLS'}` : 'MISSING')}
+        ${sigRow(r.has_schema_org, 'Schema.org', r.has_schema_org ? (r.schema_types||[]).join(', ') || 'PRESENT' : 'MISSING')}
+        ${sigRow(r.has_og_tags, 'Open Graph', r.has_og_tags ? 'PRESENT' : 'MISSING')}
+        ${sigRow(r.has_meta_description, 'Meta Desc.', r.has_meta_description ? 'PRESENT' : 'MISSING')}
+        ${sigRow(r.has_robots_txt, 'robots.txt', r.has_robots_txt ? (r.robots_ai_policy||'') : 'MISSING')}
+        ${sigRow(r.uses_https, 'HTTPS', r.uses_https ? 'ENABLED' : 'DISABLED')}
+      ` : ''}
+      ${activeDetailTab==='vendors' ? `
+        <h4>AI Crawler Access (from robots.txt; not proof of indexing)</h4>
+        <div class="vendors">${vendorHTML}</div>
+        ${(r.blocked_ai_bots && r.blocked_ai_bots.length) ? `
+          <h4 style="margin-top:18px">Blocked Crawlers · ${r.blocked_ai_bots.length}</h4>
+          <div style="font:500 10px/1.8 var(--mono); color:var(--text-muted); letter-spacing:0.05em">
+            ${r.blocked_ai_bots.map(b => `<span style="display:inline-block;padding:3px 6px;margin:2px;border:1px solid var(--red-edge);background:var(--red-soft);color:var(--red)">${escapeHTML(b)}</span>`).join('')}
+          </div>
+        ` : ''}
+      ` : ''}
+      ${activeDetailTab==='actions' ? `
+        <h4>Gaps found · Top ${actions.length}</h4>
+        ${actionHTML}
+      ` : ''}
+      ${activeDetailTab==='hiring' ? `
+        <h4>Hiring Signal</h4>
+        ${sigRow(jobCount > 0 ? true : null, 'Open Roles', jobCount > 0 ? `${jobCount}${lowConfidence ? ' ~' : ''}` : (hiringFailed ? 'UNKNOWN' : (atsProvider ? '0' : 'NO BOARD FOUND')))}
+        ${sigRow(velocityKnown && velocity > 0 ? true : null, 'Posted · 30d', !velocityKnown ? 'UNKNOWN' : (velocity > 0 ? `${velocity} NEW` : '0'))}
+        ${sigRow(atsProvider ? true : null, 'Source', providerLabel)}
+        ${topDepts.length ? `
+          <h4 style="margin-top:18px">Hiring By Department</h4>
+          <div style="font:500 10px/1 var(--mono); color:var(--text-muted); letter-spacing:0.05em">
+            ${topDepts.map(([d, n]) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-2)"><span style="color:var(--text)">${escapeHTML(d)}</span><span class="cyan">${n}</span></div>`).join('')}
+          </div>
+        ` : ''}
+        ${recentRoles.length ? `
+          <h4 style="margin-top:18px">Most Recent Postings</h4>
+          <div style="font:500 10px/1.5 var(--mono); color:var(--text-muted); letter-spacing:0.03em">
+            ${recentRoles.map(j => `<div style="padding:5px 0;border-bottom:1px solid var(--border-2)"><div style="color:var(--text)">${escapeHTML(j.title || '')}</div><div style="color:var(--text-muted);margin-top:2px">${escapeHTML(j.posted_at || '')}${j.location ? ' · ' + escapeHTML(j.location) : ''}</div></div>`).join('')}
+          </div>
+        ` : (jobCount > 0 && lowConfidence ? `<div class="detail__empty" style="padding:16px 0">Careers-page source - an unverified read of page text, so this count may include role categories rather than individual openings, and carries no posting dates. Treat it as indicative only; add ats_provider and ats_token for this site to your watchlist CSV to pin its job board (see the README) for a counted, dated figure.</div>` : '')}
+        ${jobCount === 0 ? `<div class="detail__empty" style="padding:24px 0">${hiringFailed
+          ? 'The hiring check failed on this scan, so the open-role count is unknown.'
+          : (atsProvider
+            ? `A ${escapeHTML(providerLabel.toLowerCase())} job board was found and lists no open roles.`
+            : 'No public job board was found. The site may have none, or it may not be linked from its homepage; add ats_provider and ats_token for this site to your watchlist CSV to pin one (see the README).')}</div>` : ''}
+      ` : ''}
+      ${activeDetailTab==='llms' ? `
+        <h4>llms.txt layout example</h4>
+        <p>A generic llms.txt layout to use as a template for your own site. The links are placeholders, not this site's real pages.</p>
+        <div class="snippet">
+          <div class="snippet__head">
+            <span>LLMS.TXT · DRAFT</span>
+            <button class="copy" data-copy="${escapeHTML(llmsText)}">Copy</button>
+          </div>
+          <div class="snippet__body">${escapeHTML(llms || 'No starter generated.')}</div>
+        </div>
+      ` : ''}
+      ${(hasHistory && activeDetailTab==='changes') ? `
+        <h4>Watch Window</h4>
+        ${changesHTML}
+      ` : ''}
+    </div>
+  `;
+
+  // bind copy buttons
+  body.querySelectorAll('.copy[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      let text = '';
+      try { text = JSON.parse(btn.dataset.copy); } catch (e) { console.error(e); return; }
+      copyText(text).then(ok => {
+        if (!ok) return;
+        btn.classList.add('copied');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1500);
+      });
+    });
+  });
+}
+
+// Reports are opened from disk (file://), where navigator.clipboard is
+// unavailable, so fall back to a hidden textarea and execCommand, and last to
+// a prompt with the text selected, so the copy never silently does nothing.
+function copyText(text) {
+  const viaTextarea = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (!ok) { window.prompt('Copy with Ctrl+C (Cmd+C), then Enter:', text); }
+    return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true, () => viaTextarea());
+  }
+  return Promise.resolve(viaTextarea());
+}
+
+function setDetailTab(t) { activeDetailTab = t; renderDetail(); }
+
+/* ===== TOP GAPS FEED ===== */
+function renderFeed() {
+  const feed = $('#feed');
+  const sorted = [...DATA].sort((a,b) => a.ai_readiness_score - b.ai_readiness_score);
+  const ts = (i) => '#' + String(i + 1).padStart(2, '0');
+  const items = sorted.slice(0, 14).map((r, i) => {
+    const action = r.recommended_actions?.[0];
+    const sev = priorityClass(r.priority);
+    const sevClass = sev === 'high' ? 'sev sev--high' : 'sev';
+    const msg = action
+      ? `<b>${escapeHTML(r.company_name)}</b> · <span class="${sevClass}">${escapeHTML(action.category||'GAP')}</span> · ${escapeHTML(action.fix||'')}`
+      : `<b>${escapeHTML(r.company_name)}</b> scanned · score ${r.ai_readiness_score}`;
+    return `<div class="feed__item"><span class="ts">${ts(i)}</span><span class="msg">${msg}</span></div>`;
+  });
+  feed.innerHTML = items.join('');
+}
+
+/* ===== EXPORTS ===== */
+// One CSV cell: neutralize a leading formula (after any whitespace), and quote
+// anything with a comma, quote, CR or LF so a value can never start a new row.
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[\s\u00a0]*[=+\-@]/.test(s) || /^[\t\r]/.test(s)) s = "'" + s;
+  s = s.replace(/"/g, '""');
+  return /[",\r\n]/.test(s) ? `"${s}"` : s;
+}
+function exportCSV() {
+  const cols = ['rank','domain','company','score','priority','llms_txt','robots_policy','sitemap','schema','og','meta','blocked_ai_bots','top_gap'];
+  const rows = [...DATA]
+    .sort((a,b) => a.ai_readiness_score - b.ai_readiness_score)
+    .map((r, i) => [
+      i+1, r.domain, r.company_name, r.ai_readiness_score, r.priority,
+      r.has_llms_txt ? 'yes' : 'no', r.robots_ai_policy,
+      r.has_sitemap ? 'yes' : 'no', r.has_schema_org ? 'yes' : 'no',
+      r.has_og_tags ? 'yes' : 'no', r.has_meta_description ? 'yes' : 'no',
+      (r.blocked_ai_bots||[]).join('|'),
+      (r.recommended_actions||[])[0]?.category || ''
+    ]);
+  const csv = [cols.join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ai_readiness_sites.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ===== INTERACTIONS ===== */
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $('#search')) {
+    e.preventDefault();
+    $('#search').focus();
+  }
+  if (e.key === 'Escape') {
+    activeDomain = null;
+    renderTargets(); renderMap(); renderDetail();
+  }
+});
+$('#search').addEventListener('input', renderTargets);
+document.querySelectorAll('.filters .pill').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('.filters .pill').forEach(x => x.classList.remove('is-active'));
+    p.classList.add('is-active');
+    activeFilter = p.dataset.filter;
+    renderTargets();
+  };
+});
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderMap, 120);
+});
+
+/* ===== INIT ===== */
+function init() {
+  renderKPIs();
+  renderHisto();
+  renderTargets();
+  renderMap();
+  renderFeed();
+  if (DATA.length) selectTarget(DATA[0].domain);
+}
+init();
+</script>
+</body>
+</html>

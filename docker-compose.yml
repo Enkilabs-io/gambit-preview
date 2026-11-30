@@ -1,0 +1,22 @@
+# One command: docker compose up -d --build
+# Needs Docker Compose 2.24+, ./data/watchlist.csv and, for delivery, a .env
+# file (umask 077 && cp .env.example .env). Without .env it runs with defaults, local output only.
+# Runs the weekly digest on DIGEST_SCHEDULE. Data persists in ./data.
+services:
+  gambit:
+    build: .  # .dockerignore sends only the app files; never .env or data/
+    restart: unless-stopped
+    init: true  # forwards SIGTERM so `docker compose down` stops promptly
+    env_file:
+      - path: .env
+        required: false  # needs Compose 2.24+
+    volumes:
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID

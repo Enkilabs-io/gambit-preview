@@ -1,0 +1,8 @@
+{
+  "csv": "watchlist.csv",
+  "list_name": "example",
+  "cohort_label": "My competitors",
+  "brand_line": "Gambit · AI readiness watch",
+  "history": "../data/history",
+  "out": "../data/output"
+}

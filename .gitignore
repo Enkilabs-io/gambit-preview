@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+output/
+history/
+*.xlsx
+.env
+.env.*
+!.env.example
+.DS_Store
+.pytest_cache/
+*.log
+.idea/
+.vscode/
