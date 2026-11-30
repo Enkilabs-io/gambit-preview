@@ -61,7 +61,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           remote="https://github.com/${GITHUB_REPOSITORY}.git"
-          auth="AUTHORIZATION: bearer ${GH_TOKEN}"
+          basic=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::${basic}"
+          auth="AUTHORIZATION: basic ${basic}"
           set +e
           git -c "http.extraheader=${auth}" ls-remote --exit-code --heads "$remote" gambit-data >/dev/null
           code=$?
@@ -144,7 +146,7 @@ jobs:
               pages_on=false
             else
               echo "::error::Could not read GitHub Pages settings."
-              echo "$build_type" | sed 's/\(bearer \)[^ ]*/\1REDACTED/gi'
+              echo "$build_type" | sed -E 's/(bearer|basic) [^ ]+/\1 REDACTED/gi'
               exit 1
             fi
           elif [ "$build_type" = "workflow" ]; then
@@ -220,7 +222,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           remote="https://github.com/${GITHUB_REPOSITORY}.git"
-          auth="AUTHORIZATION: bearer ${GH_TOKEN}"
+          basic=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::${basic}"
+          auth="AUTHORIZATION: basic ${basic}"
           git clone --quiet --branch gambit-data bundle/gambit-data.bundle repo
           git -C repo -c "http.extraheader=${auth}" push "$remote" gambit-data:gambit-data
 

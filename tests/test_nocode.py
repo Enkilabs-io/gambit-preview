@@ -244,6 +244,13 @@ def test_workflow_yaml():
           '[ "$code" -eq 2 ]' in load_run or '"$code" -eq 2' in load_run)
     check("load step fails on other ls-remote errors",
           "Could not read your saved list" in load_run)
+    check("git auth uses HTTP basic like actions/checkout",
+          'auth="AUTHORIZATION: basic ${basic}"' in text
+          and "printf 'x-access-token:%s'" in text)
+    check("encoded credentials are masked in logs",
+          'echo "::add-mask::${basic}"' in text)
+    check("git auth no longer sends a bearer header",
+          "AUTHORIZATION: bearer" not in text)
 
 
 def main():
