@@ -204,6 +204,8 @@ def test_site():
         check("this week is the newest brief", "2026-11-30" in (site / "this-week.html").read_text()
               and "2026-11-23" not in (site / "this-week.html").read_text())
         check("older briefs are listed", "briefs/watchdog_mine_2026-11-23.html" in index)
+        check("older brief links show the long date", ">November 23, 2026</a>" in index)
+        check("older brief links hide the raw ISO date", ">2026-11-23</a>" not in index)
         check("archived briefs link back to the overview",
               'href="../index.html"' in (site / "briefs" / "watchdog_mine_2026-11-23.html").read_text()
               and 'href="../index.html"' in (site / "briefs" / "watchdog_mine_2026-11-30.html").read_text())
@@ -425,7 +427,7 @@ def test_site_pages():
               "Notes on" in week and "in docs" in week
               and "GAMBIT_ALLOW_PRIVATE_NETWORKS" not in week)
         check("the brief is not labeled a baseline when a prior week exists",
-              "2026-11-23 to 2026-11-30" in week and "baseline" not in week.lower())
+              "November 23, 2026 to November 30, 2026" in week and "baseline" not in week.lower())
         # hiring-only failed_checks must not hide a real score
 
         check("scraped typographic dashes do not abort the build", rc == 0)
@@ -465,6 +467,30 @@ def test_site_pages():
         except nocode.InputError:
             saved_ok = True
         check("a saved company name containing a comma is rejected", saved_ok)
+    dot = nocode.parse_sites("Permit.io (permit.io), Payman (paymanai.com)")
+    check("a company name with a dot like Permit.io is accepted",
+          dot == [("permit.io", "Permit.io"), ("paymanai.com", "Payman")])
+    check("a dotted one-word name may differ from the bracketed site, with any case",
+          nocode.parse_sites("PERMIT.IO (www.permit.com)") == [("www.permit.com", "PERMIT.IO")])
+    check("a company name with a dot is cleaned as a name",
+          nocode.clean_company_name("Permit.io") == "Permit.io")
+    for bad in ("Permit.io Inc (permit.io)", "rival.com other.io (x.com)",
+                "<script>.io (x.com)", "Permit.io\"onload=1 (x.com)", "Permit.io (x.com) y.com"):
+        try:
+            nocode.parse_sites(bad)
+            ok = False
+        except nocode.InputError:
+            ok = True
+        check(f"unsafe or mixed name still refused: {bad[:24]}", ok)
+    from pages_site import render_brief as _rb
+    wk = _rb("T", {"new_date": "2026-11-30", "old_date": "baseline", "events": []})
+    check("a baseline brief shows the date in long form", "November 30, 2026 baseline" in wk and "2026-11-30" not in wk)
+    wk = _rb("T", {"new_date": "2026-11-30", "old_date": "2026-11-30", "events": []})
+    check("a same-day brief shows the long date", "Compared again on November 30, 2026" in wk)
+    wk = _rb("T", {"new_date": 20261130, "old_date": 20261123, "events": []})
+    check("a numeric date does not crash the brief", "20261123 to 20261130" in wk)
+    wk = _rb("T", {"new_date": "<b>x", "old_date": "baseline", "events": []})
+    check("a non-date label is still escaped", "&lt;b&gt;x" in wk and "<b>x" not in wk)
     try:
         nocode.parse_sites("Payman (paymanai.com) rival.com")
         ok = False
@@ -917,6 +943,26 @@ def test_site_builds_with_non_numeric_totals_and_score():
               "<b>1</b><span>Sites tracked</span>" in week)
 
 
+def test_site_builds_with_numeric_dates_and_label():
+    with tempfile.TemporaryDirectory() as tmp:
+        state, site = Path(tmp, "state"), Path(tmp, "_site")
+        out = state / "data" / "output"
+        out.mkdir(parents=True)
+        (out / "watchdog_mine_2026-11-30.html").write_text(
+            "<html><head><title>x</title></head><body><script>const PAYLOAD = "
+            + json.dumps({
+                "list_name": "mine", "cohort_label": 12345,
+                "new_date": 20261130, "old_date": 20261123,
+                "events": [], "totals": {"watchlist": 1},
+            }) + ";</script></body></html>")
+        (state / "settings.json").write_text(json.dumps(
+            nocode.build_settings("", "rival.com", "Numeric dates")))
+        rc = nocode.cmd_site(state, site, "November 30, 2026")
+        check("cmd_site succeeds when brief dates and label are numbers", rc == 0)
+        check("the numeric dates are shown as text",
+              "20261123 to 20261130" in (site / "this-week.html").read_text())
+
+
 def test_page_change_url_escapes_non_http_schemes():
     with tempfile.TemporaryDirectory() as tmp:
         state, site = Path(tmp, "state"), Path(tmp, "_site")
@@ -984,7 +1030,7 @@ def test_site_uses_previous_brief_when_newest_payload_broken():
         label = "Latest brief (dated November 23, 2026)"
         check("cmd_site publishes the older brief when the newest payload is broken", rc == 0)
         check("this-week.html comes from the older week",
-              "Older week content" in week and "2026-11-23" in week)
+              "Older week content" in week and "November 23, 2026" in week)
         check("this-week shows a stale-run notice when the newest brief is broken",
               "The latest run did not produce a usable brief" in week)
         check("index shows a stale-run notice when the newest brief is broken",

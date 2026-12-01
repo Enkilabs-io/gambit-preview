@@ -240,7 +240,7 @@ _LATEST_BRIEF_DESC = "The most recent weekly brief Gambit could build."
 
 
 def _parse_iso_date(raw: str) -> _dt.date | None:
-    s = (raw or "").strip()
+    s = raw.strip() if isinstance(raw, str) else ""
     if not s:
         return None
     try:
@@ -251,6 +251,12 @@ def _parse_iso_date(raw: str) -> _dt.date | None:
 
 def long_date(d: _dt.date) -> str:
     return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def date_label(raw: str) -> str:
+    """Long form like November 30, 2026 when raw is an ISO date, else raw."""
+    d = _parse_iso_date(raw)
+    return long_date(d) if d else str(raw)
 
 
 def _iso_week(d: _dt.date) -> tuple[int, int]:
@@ -351,13 +357,15 @@ def render_brief(title: str, payload: dict, back: str = "index.html",
     tracked = _safe_int(tracked_raw, len(events))
     new_date = payload.get("new_date") or ""
     old_date = payload.get("old_date") or ""
+    new_label = date_label(new_date)
+    old_label = date_label(old_date)
     if old_date and old_date != "baseline" and new_date:
         if old_date == new_date:
-            when = f"Compared again on {new_date}. "
+            when = f"Compared again on {new_label}. "
         else:
-            when = f"{old_date} to {new_date}. "
+            when = f"{old_label} to {new_label}. "
     elif new_date:
-        when = f"{new_date} baseline. "
+        when = f"{new_label} baseline. "
     else:
         when = ""
     blocks = []

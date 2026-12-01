@@ -29,6 +29,7 @@ from pathlib import Path
 import clock
 from pages_site import (
     assert_clean,
+    date_label,
     brief_card_copy,
     extract_json,
     long_date,
@@ -102,12 +103,17 @@ def clean_company_name(raw: str) -> str:
 
 
 _MIXED_SITES_MSG = (
-    "To add a name, type it like Payman (paymanai.com), and use commas between sites."
+    "To add a name, type it like Payman (paymanai.com), and use commas between sites. "
+    "A name with several words cannot contain a website, but one word like Permit.io is fine."
 )
 
 
 def _name_embeds_site(name: str) -> bool:
-    for part in name.split():
+    parts = name.split()
+    if len(parts) == 1:
+        # One word such as Permit.io is a company name, not a stray website.
+        return False
+    for part in parts:
         try:
             clean_site(part)
             return True
@@ -366,11 +372,11 @@ def cmd_site(state: Path, out: Path, updated: str | None = None,
                 stale_run = True
             continue
         dest = out / "briefs" / b.name
-        archived_title = (brief.get("cohort_label") or "").strip() or title
+        archived_title = str(brief.get("cohort_label") or "").strip() or title
         _write_page(dest, render_brief(archived_title, brief, back="../index.html", my_site=my_site))
         published.append(b)
         if not has_brief:
-            brief_label = brief_card_copy((brief.get("new_date") or "").strip())
+            brief_label = brief_card_copy(brief.get("new_date") or "")
             # Newest brief is also the top-level this-week page.
             _write_page(
                 out / "this-week.html",
@@ -388,7 +394,7 @@ def cmd_site(state: Path, out: Path, updated: str | None = None,
     older = ""
     if len(published) > 1:
         items = "".join(
-            f'<li><a href="briefs/{html.escape(b.name)}">{html.escape(b.stem.rsplit("_", 1)[-1])}</a></li>'
+            f'<li><a href="briefs/{html.escape(b.name)}">{html.escape(date_label(b.stem.rsplit("_", 1)[-1]))}</a></li>'
             for b in published[1:]
         )
         older = f"<h2>Earlier weeks</h2><ul>{items}</ul>"

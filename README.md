@@ -153,7 +153,7 @@ No terminal, no installs, no keys. Gambit runs on your own free GitHub account, 
    <!-- Screenshot: the "Use this template" button and the create form -->
 3. **Turn on your web page.** In your new copy, click **Settings**, then **Pages** on the left. Under **Source**, pick **GitHub Actions**.
    <!-- Screenshot: Settings, Pages, Source set to GitHub Actions -->
-4. **Tell Gambit who to watch.** Click the **Actions** tab, then **Gambit (no-code)** on the left, then **Run workflow**. Type your competitors' websites, separated by commas (like `rival.com, other.io`). You can add a name, like `Payman (paymanai.com)`. Add your own site if you want to see how you compare. The report name is optional; leave it blank to keep the name you already chose. Click the green **Run workflow** button. When it finishes, the Pages link is a short phone-friendly report: current scores, then this week's brief.
+4. **Tell Gambit who to watch.** Click the **Actions** tab, then **Gambit (no-code)** on the left, then **Run workflow**. Type your competitors' websites, separated by commas (like `rival.com, other.io`). You can add a name, like `Payman (paymanai.com)` or `Permit.io (permit.io)`. Add your own site if you want to see how you compare. The report name is optional; leave it blank to keep the name you already chose. Click the green **Run workflow** button. When it finishes, the Pages link is a short phone-friendly report: current scores, then this week's brief.
    <!-- Screenshot: the Run workflow form filled in -->
 5. **Wait a few minutes.** Refresh the page until the run shows a green check, then click it. Your report link is at the top under **Your report is live**.
    <!-- Screenshot: the finished run with the report link -->

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       competitors:
-        description: "Competitor websites, separated by commas (example: rival.com, other.io, or Payman (paymanai.com)). Leave empty to reuse your saved list."
+        description: "Competitor websites, separated by commas (example: rival.com, other.io, Payman (paymanai.com), or Permit.io (permit.io)). Leave empty to reuse your saved list."
         required: false
         type: string
       my_site:
