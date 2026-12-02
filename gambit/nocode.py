@@ -410,6 +410,8 @@ def cmd_site(state: Path, out: Path, updated: str | None = None,
         brief_card=brief_label if has_brief else None,
     )
     _write_page(out / "index.html", page)
+    for asset in ("theme.css", "theme.js"):
+        shutil.copyfile(Path(__file__).parent / "pages_static" / asset, out / asset)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Site built in {out}: {int(has_scores) + int(has_brief)} report(s), {len(published)} brief(s).")
     return 0

@@ -39,6 +39,7 @@ CSS = """
   --ready-bg:#E7ECF8;--ready-ink:#1E2F6F;
   --work-bg:#F7EED8;--work-ink:#7A4E0E;
   --gap-bg:#F8E6E6;--gap-ink:#8B1E22;
+  --track:#E8DFD0;--info-bg:#EDE7DA;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -64,11 +65,11 @@ a.card:hover{border-color:var(--navy)}
 .score{flex:0 0 auto;text-align:right}
 .score b{display:block;font-size:28px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .score b small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
-.bar{height:6px;margin:10px 0 0;background:#E8DFD0;border-radius:99px;overflow:hidden}
+.bar{height:6px;margin:10px 0 0;background:var(--track);border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:99px;background:currentColor}
 .chip{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:99px;
   font-size:11px;font-weight:600;letter-spacing:.02em;vertical-align:middle}
-.name .chip{margin:0 0 0 6px;background:var(--navy-soft,#E7ECF8);color:var(--navy)}
+.name .chip{margin:0 0 0 6px;background:var(--navy-soft);color:var(--navy)}
 .tier-best{color:var(--best-ink)}.tier-best .chip{background:var(--best-bg);color:var(--best-ink)}
 .tier-ready{color:var(--ready-ink)}.tier-ready .chip{background:var(--ready-bg);color:var(--ready-ink)}
 .tier-work{color:var(--work-ink)}.tier-work .chip{background:var(--work-bg);color:var(--work-ink)}
@@ -92,7 +93,7 @@ details.card .extra ul{margin:10px 0 0;padding-left:18px}
 .event .flag{margin-top:8px}
 .chip.sev-major{background:var(--gap-bg);color:var(--gap-ink)}
 .chip.sev-notable{background:var(--work-bg);color:var(--work-ink)}
-.chip.sev-info{background:#EDE7DA;color:var(--muted)}
+.chip.sev-info{background:var(--info-bg);color:var(--muted)}
 .notice{background:var(--work-bg);border:1px solid var(--line);border-radius:16px;
   padding:14px 16px;margin:0 0 20px;color:var(--work-ink);font-size:14px;line-height:1.45}
 p.more{margin:4px 0 20px;font-size:14px}
@@ -105,6 +106,25 @@ footer a{color:inherit}
   .summary{grid-template-columns:repeat(4,1fr)}
 }
 """
+
+
+_DARK_VARS = (
+    "--bg:#0A0D12;--card:#10151D;--ink:#E8EDF5;--muted:#9AA5B5;--line:#242E3F;"
+    "--navy:#6CC8F5;--navy-soft:#16293A;--track:#252E3D;--info-bg:#1E2735;"
+    "--best-bg:#10301F;--best-ink:#4EE08F;--ready-bg:#15283D;--ready-ink:#7CC4FF;"
+    "--work-bg:#33260F;--work-ink:#FFB65C;--gap-bg:#3A1519;--gap-ink:#FF8A94;"
+    "color-scheme:dark;"
+)
+
+# Light is the base palette above. Dark applies on the viewer's choice
+# (data-theme, set by theme.js) or on the device setting when no choice is
+# saved, which also covers JavaScript off. Inline, so the first paint is right.
+CSS += (
+    ":root{color-scheme:light}\n"
+    ":root[data-theme=\"dark\"]{" + _DARK_VARS + "}\n"
+    "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){" + _DARK_VARS + "}}\n"
+    ".topbar{display:none}\nhtml.js-ready .topbar{display:flex}\n"
+)
 
 
 _PRIVATE_NET_SETTING = "GAMBIT_ALLOW_PRIVATE_NETWORKS"
@@ -208,12 +228,23 @@ def tier_class(priority: str) -> str:
 
 
 _PAGES_CSP = (
-    "default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
-    "base-uri 'none'; form-action 'none'"
+    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+    "img-src data:; base-uri 'none'; form-action 'none'"
 )
 
 
-def _shell(title: str, body: str) -> str:
+_TOGGLE = (
+    '<div class="topbar"><div class="theme-toggle" role="group" aria-label="Color theme">'
+    '<button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Light</button>'
+    '<button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>'
+    "</div></div>"
+)
+
+
+def _shell(title: str, body: str, prefix: str = "") -> str:
+    # theme.js is a plain (not async, not deferred) script in <head>, before
+    # <body> exists. The browser holds the first paint until it has run, so the
+    # saved Light / Dark choice is on <html> before anything is drawn.
     title_t = _esc(title)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -223,8 +254,11 @@ def _shell(title: str, body: str) -> str:
 <meta name="theme-color" content="#F4EDDE">
 <title>{title_t} · Gambit</title>
 <style>{CSS}</style>
+<link rel="stylesheet" href="{prefix}theme.css">
+<script src="{prefix}theme.js"></script>
 </head><body>
 <div class="wrap">
+{_TOGGLE}
 {body}
 {footer()}
 </div>
@@ -405,7 +439,7 @@ def render_brief(title: str, payload: dict, back: str = "index.html",
         f"</div>"
         f'<div class="board">{board}</div>'
     )
-    return _shell(title, body)
+    return _shell(title, body, prefix="../" if back.startswith("../") else "")
 
 
 def _score_int(row: dict) -> int:

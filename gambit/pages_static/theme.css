@@ -1,0 +1,16 @@
+/* Gambit report theme: the Light / Dark switch. The palettes live inline in
+   each page so the first paint is already right; this file styles the switch. */
+.topbar{justify-content:flex-end;margin:0 0 14px;min-height:40px}
+.theme-toggle{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.theme-btn{appearance:none;border:0;margin:0;padding:6px 14px;min-height:32px;border-radius:99px;
+  background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.theme-btn[aria-pressed="true"],
+:root[data-theme="light"] .theme-btn[data-theme-choice="light"],
+:root[data-theme="dark"] .theme-btn[data-theme-choice="dark"]{background:var(--navy-soft);color:var(--navy);
+  box-shadow:inset 0 0 0 1.5px var(--navy);font-weight:700}
+.theme-btn:hover{color:var(--ink)}
+.theme-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (forced-colors:active){
+  .theme-toggle{border-color:CanvasText}
+  .theme-btn[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}
+}

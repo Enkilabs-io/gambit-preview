@@ -162,6 +162,7 @@ No terminal, no installs, no keys. Gambit runs on your own free GitHub account, 
 Good to know:
 
 - **Your list is public** when your copy is Public, and so is your report. That is what makes the free web page work. Want it private? Pick **Private** in step 2 and skip step 3. Each run then has a **gambit-report** download at the bottom of the run page (index.html, plus scores.html when the audit step ran and this-week.html when a weekly brief is available), not the interactive CLI dashboards.
+- **Light or Dark is the viewer's choice.** Every report page has a Light / Dark switch at the top right. It remembers the choice in that browser, and starts from the device's own setting until a choice is made. Without JavaScript, the page simply follows the device setting.
 - **Change who you watch** any time: run step 4 again and type the whole new list, your own site included. Leave the form empty to rescan your saved list now.
 - **Get it in Slack** (optional): add a repository secret named `SLACK_WEBHOOK_URL` (Settings, then Secrets and variables, then Actions) with a Slack incoming webhook URL.
 - **It is free.** Runs use GitHub Actions minutes on your account. Public copies use no paid minutes; private ones use a few minutes a week of the free monthly allowance.

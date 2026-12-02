@@ -221,16 +221,129 @@ def test_site():
         check("existing robots meta is not doubled",
               scores.count('name="robots"') == 1)
         csp = (
-            "default-src 'none'; style-src 'unsafe-inline'; img-src data:; "
-            "base-uri 'none'; form-action 'none'"
+            "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "img-src data:; base-uri 'none'; form-action 'none'"
         )
         html_paths = [site / "index.html", site / "scores.html", site / "this-week.html"]
         html_paths.extend(site.glob("briefs/*.html"))
         for path in html_paths:
             text = path.read_text()
             check(f"{path.name} has a restrictive CSP", csp in text)
-            check(f"{path.name} has no script tags",
-                  re.search(r"<script\b", text, re.I) is None)
+            check(f"{path.name} has no inline script",
+                  re.search(r"<script(?![^>]*\bsrc=)", text, re.I) is None)
+
+
+def test_theme_toggle():
+    """Light / Dark toggle: markup, external assets, strict CSP, no inline code."""
+    import json
+    import pages_site
+
+    with tempfile.TemporaryDirectory() as tmp:
+        state, site = Path(tmp, "state"), Path(tmp, "_site")
+        out = state / "data" / "output"
+        out.mkdir(parents=True)
+        (out / "audit").mkdir()
+        (out / "audit" / "ai_readiness_audit.html").write_text(
+            "<html><body><script>const DATA = " + json.dumps([{
+                "domain": "rival.com", "company_name": "Rival", "ai_readiness_score": 70,
+                "priority": "AI-Ready"}]) + ";</script></body></html>")
+        for d in ("2026-11-23", "2026-11-30"):
+            (out / f"watchdog_mine_{d}.html").write_text(
+                "<html><body><script>const PAYLOAD = " + json.dumps({
+                    "list_name": "mine", "cohort_label": "Brief", "new_date": d,
+                    "old_date": "", "events": [], "totals": {"watchlist": 1}})
+                + ";</script></body></html>")
+        (state / "settings.json").write_text(json.dumps(
+            nocode.build_settings("", "rival.com", "Theme test")))
+        rc = nocode.cmd_site(state, site, "November 30, 2026")
+        check("site builds with the theme assets", rc == 0)
+        check("theme.css and theme.js are published",
+              (site / "theme.css").is_file() and (site / "theme.js").is_file())
+        pages = [site / "index.html", site / "scores.html", site / "this-week.html"]
+        pages += list(site.glob("briefs/*.html"))
+        check("brief archive pages exist", len(list(site.glob("briefs/*.html"))) == 2)
+        for path in pages:
+            text = path.read_text()
+            prefix = "../" if path.parent.name == "briefs" else ""
+            n = path.name
+            check(f"{n} links the external stylesheet", f'<link rel="stylesheet" href="{prefix}theme.css">' in text)
+            check(f"{n} loads the external script", f'<script src="{prefix}theme.js"></script>' in text)
+            check(f"{n} has one Light and one Dark button",
+                  text.count('data-theme-choice="light"') == 1
+                  and text.count('data-theme-choice="dark"') == 1)
+            check(f"{n} toggle is a labelled group of buttons with a pressed state",
+                  'role="group" aria-label="Color theme"' in text
+                  and text.count('type="button"') == 2 and text.count('aria-pressed="false"') == 2)
+            check(f"{n} toggle sits before the page content",
+                  text.index("theme-toggle") < text.index("<h1>"))
+            tag = re.search(r"<script\b[^>]*\bsrc=[^>]*>", text)
+            check(f"{n} loads theme.js as a blocking script in head, before the body is parsed",
+                  bool(tag) and not re.search(r"\b(async|defer|type=)", tag.group(0))
+                  and text.index(tag.group(0)) < text.index("<body>")
+                  and text.index('<link rel="stylesheet"') < text.index(tag.group(0)))
+            check(f"{n} keeps noindex", 'name="robots" content="noindex"' in text)
+            check(f"{n} has no inline script, handler or javascript url",
+                  re.search(r"<script(?![^>]*\bsrc=)", text, re.I) is None
+                  and not re.search(r"\son[a-z]+=", text, re.I) and "javascript:" not in text.lower())
+            csp = re.search(r'Content-Security-Policy" content="([^"]+)"', text).group(1)
+            check(f"{n} CSP allows only same-site script and style files",
+                  "script-src 'self'" in csp and "style-src 'self' 'unsafe-inline'" in csp
+                  and "default-src 'none'" in csp)
+            check(f"{n} CSP does not allow inline script, eval or remote hosts",
+                  "script-src 'unsafe-inline'" not in csp and "unsafe-eval" not in csp
+                  and "http" not in csp and "*" not in csp)
+        js = (site / "theme.js").read_text()
+        css = (site / "theme.css").read_text()
+        src_dir = Path(nocode.__file__).parent / "pages_static"
+        check("published theme assets are byte for byte the source files",
+              js == (src_dir / "theme.js").read_text() and css == (src_dir / "theme.css").read_text())
+        for path in pages:
+            rel = "../" if path.parent.name == "briefs" else ""
+            check(f"{path.name} asset links resolve to published files",
+                  (path.parent / f"{rel}theme.js").resolve() == (site / "theme.js").resolve()
+                  and (path.parent / f"{rel}theme.css").resolve() == (site / "theme.css").resolve())
+        check("theme.js keeps localStorage in try/catch",
+              js.count("localStorage") == 2 and js.count("try {") == 2 and js.count("catch (e)") == 2)
+        check("theme.js falls back to addListener for older browsers", "addListener" in js)
+        check("theme.js reads prefers-color-scheme and the saved key",
+              "prefers-color-scheme: dark" in js and "gambit-theme" in js)
+        inline = pages_site.CSS
+        dark_block = ':root[data-theme="dark"]{' + pages_site._DARK_VARS + "}"
+        media_block = ('@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){'
+                       + pages_site._DARK_VARS + "}}")
+        check("the dark palette ships inline, once for a saved choice and once for the device setting",
+              dark_block in inline and media_block in inline)
+        check("the switch is hidden inline and shown only once theme.js has set its pressed state",
+              ".topbar{display:none}" in inline and "html.js-ready .topbar{display:flex}" in inline
+              and "js-ready" in js)
+        check("the switch shows its selected state from data-theme before the DOM is ready",
+              ':root[data-theme="dark"] .theme-btn[data-theme-choice="dark"]' in css
+              and ':root[data-theme="light"] .theme-btn[data-theme-choice="light"]' in css
+              and ":focus-visible" in css)
+        check("the selected button has a non-colour cue (outline ring and heavier weight)",
+              "box-shadow:inset 0 0 0 1.5px var(--navy)" in css and "font-weight:700" in css)
+        check("theme-color follows the theme from the head, not only after the DOM loads",
+              js.index("chrome(current())") < js.index("DOMContentLoaded"))
+        check("theme assets have no dashes, env names or eval",
+              not any(d in js + css for d in ("\u2014", "\u2013"))
+              and "GAMBIT_ALLOW" not in js + css and "eval(" not in js and "innerHTML" not in js)
+        check("page CSS colours come from variables so Dark can restyle them",
+              "background:#E8DFD0" not in pages_site.CSS and "background:#EDE7DA" not in pages_site.CSS)
+
+
+def test_theme_script_behavior():
+    """Execute theme.js in a fake DOM: choices, persistence, device changes, blocked storage."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if not node:
+        print("  skip  node is not installed; theme.js behavior is covered in CI where it is")
+        return
+    script = Path(__file__).resolve().parent / "theme_behavior.js"
+    proc = subprocess.run([node, str(script)], capture_output=True, text=True, timeout=60)
+    print(proc.stdout.rstrip())
+    check("theme.js behaves correctly when executed", proc.returncode == 0)
 
 
 def test_site_pages():
