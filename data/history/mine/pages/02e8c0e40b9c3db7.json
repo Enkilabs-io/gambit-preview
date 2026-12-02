@@ -1,0 +1,32 @@
+{
+  "url": "https://cloudflare.com/",
+  "kind": "watchlist",
+  "date": "2026-12-01",
+  "content": {
+    "title": "Cloudflare: Build for the agent era",
+    "meta_desc": "Welcome to Cloudflare - Powering the next generation of applications",
+    "h1": "Everything we learned from powering 20% of the Internet\u2014yours by default",
+    "h2s": [
+      "Region: Earth",
+      "Cloudflare powers 45% of the Fortune 500",
+      "Why choose Cloudflare"
+    ],
+    "h3s": [
+      "Run everywhere",
+      "Run anywhere",
+      "Run at massive scale",
+      "\u201c For Shopify, the real challenge is not about how many different pieces of complex technology we can use but the opposite. Cloudflare helps us find a simple way to achieve something very complex that we can scale and maintain. \u201d"
+    ],
+    "paragraphs": [
+      "One platform for your apps, agents, and workforce.\nBuild, secure, and scale without managing infrastructure.",
+      "One smart network for workloads + security \u2014 close to users, close to data.",
+      "Smart Placement moves your Worker closer to your data for optimized end-to-end latency.",
+      "Faster for 95% of round trips by running Workers near your backend, not you.",
+      "95% of the world\u2019s Internet-connected population is reached by Cloudflare within 50ms.",
+      "Security, connectivity, and code run in 335+ cities around the world, within 50ms of 95% of the world's population.",
+      "Our network is close to your users, applications, and sites. It optimizes all your traffic from source to destination for low latency.",
+      "\u201c For Shopify, the real challenge is not about how many different pieces of complex technology we can use but the opposite. Cloudflare helps us find a simple way to achieve something very complex that we can scale and maintain. \u201d"
+    ]
+  },
+  "hash": "0b116338b546c67f"
+}

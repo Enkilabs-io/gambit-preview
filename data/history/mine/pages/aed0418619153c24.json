@@ -1,0 +1,38 @@
+{
+  "url": "https://figma.com/",
+  "kind": "watchlist",
+  "date": "2026-12-01",
+  "content": {
+    "title": "Figma: The collaborative canvas for design, code, and AI",
+    "meta_desc": "Figma is the canvas where design, code, and AI come together. From first idea to shipped product \u2014 go from concept to production with your whole team, in one place.",
+    "h1": "Build with the full-stack creative canvas",
+    "h2s": [
+      "Move fast in the right direction on an AI-native canvas.",
+      "One workspace for your entire product development process.",
+      "Powerfully expressive. Incredibly precise.",
+      "Start with design context. Build with consistency.",
+      "The products you love are designed in Figma",
+      "Explore what you can do in Figma."
+    ],
+    "h3s": [
+      "Your built-in creative collaborator",
+      "Design anything you can imagine",
+      "Build with intention",
+      "UI kits",
+      "Websites",
+      "Social media",
+      "Mobile apps",
+      "Presentations"
+    ],
+    "paragraphs": [
+      "Teammates and AI agents work in the same space with shared context. Generate new ideas, refine, and align\u2014together.",
+      "Ask Figma\u2019s agent to add motion to designs, document your design systems, implement feedback, and more.",
+      "Design anything you can imagine Turn your ideas into apps, websites, and products. Explore design tools",
+      "Build with intention Dev tools that take you all the way to production. Explore build tools",
+      "Your context, codebase, and agents stay connected so what you design is what gets shipped.",
+      "Everyone is able to influence, inspire, and give input without ever leaving the design file. That creates a really transparent, open, and honest process throughout the whole project.",
+      "Everyone is able to influence, inspire, and give input without ever leaving the design file. That creates a really transparent, open, and honest process throughout the whole project."
+    ]
+  },
+  "hash": "29f97ebc47408740"
+}

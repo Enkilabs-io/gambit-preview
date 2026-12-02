@@ -1,0 +1,3499 @@
+{
+  "date": "2026-12-01",
+  "list_name": "mine",
+  "records": [
+    {
+      "domain": "stripe.com",
+      "company_name": "Stripe",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 69815,
+      "llms_txt_valid": true,
+      "has_llms_full_txt": false,
+      "llms_full_txt_size": 0,
+      "has_robots_txt": true,
+      "robots_ai_policy": "unrestricted",
+      "blocked_ai_bots": [],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 9,
+      "sitemap_kind": "index",
+      "sitemap_truncated": false,
+      "has_schema_org": false,
+      "schema_types": [],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "careers_page",
+      "ats_token": "",
+      "job_count": 3,
+      "job_postings": [
+        {
+          "title": "Stripe\u2019s product roadmap.",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "The Stripe Young Scientist & Technology Exhibition.",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Item 1 of 6: Stripe\u2019s product roadmap.",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        }
+      ],
+      "hiring_velocity_30d": null,
+      "hiring_confidence": "low",
+      "ai_readiness_score": 70,
+      "priority": "AI-Ready",
+      "findings": [
+        "No llms-full.txt - no single-file content bundle",
+        "No Schema.org JSON-LD - no machine-readable facts about the organization"
+      ],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [
+        {
+          "fix": "No Schema.org JSON-LD markup found on the homepage (such as Organization, WebSite, Product or LocalBusiness)",
+          "impact": "high",
+          "category": "schema"
+        },
+        {
+          "fix": "No /llms-full.txt found, so there is no single-file bundle of key content for LLM ingestion",
+          "impact": "medium",
+          "category": "llms-full.txt"
+        }
+      ],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 5,
+        "llms-full.txt": 0,
+        "AI bot policy": 15,
+        "sitemap.xml": 10,
+        "Schema.org": 0,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "linear.app",
+      "company_name": "Linear",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 18525,
+      "llms_txt_valid": true,
+      "has_llms_full_txt": false,
+      "llms_full_txt_size": 0,
+      "has_robots_txt": true,
+      "robots_ai_policy": "unrestricted",
+      "blocked_ai_bots": [],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 1052,
+      "sitemap_kind": "urlset",
+      "sitemap_truncated": false,
+      "has_schema_org": false,
+      "schema_types": [],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "ashby",
+      "ats_token": "linear",
+      "job_count": 31,
+      "job_postings": [
+        {
+          "title": "Senior / Staff Fullstack Engineer",
+          "department": "Product",
+          "location": "Europe",
+          "posted_at": "2021-04-27"
+        },
+        {
+          "title": "Senior / Staff Fullstack Engineer",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2021-08-18"
+        },
+        {
+          "title": "Senior / Staff Product Engineer",
+          "department": "Product",
+          "location": "Europe",
+          "posted_at": "2022-01-22"
+        },
+        {
+          "title": "Senior / Staff Product Engineer",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2026-03-04"
+        },
+        {
+          "title": "Product Engineer",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2026-06-09"
+        },
+        {
+          "title": "Product Manager",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2026-01-21"
+        },
+        {
+          "title": "Product Manager",
+          "department": "Product",
+          "location": "Europe",
+          "posted_at": "2026-01-21"
+        },
+        {
+          "title": "Product Support Specialist, Pacific/Mountain Time",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-05-28"
+        },
+        {
+          "title": "Senior / Staff Product Engineer, Applied AI",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2025-07-10"
+        },
+        {
+          "title": "Creative Producer",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Senior / Staff Product Designer",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2026-04-23"
+        },
+        {
+          "title": "Developer Relations",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-04-24"
+        },
+        {
+          "title": "Developer Relations",
+          "department": "GTM",
+          "location": "Europe",
+          "posted_at": "2026-04-24"
+        },
+        {
+          "title": "Product Marketing Manager",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2026-06-30"
+        },
+        {
+          "title": "Product Marketing Manager",
+          "department": "Product",
+          "location": "London",
+          "posted_at": "2026-07-01"
+        },
+        {
+          "title": "Mobile Product Designer",
+          "department": "Product",
+          "location": "North America",
+          "posted_at": "2026-08-03"
+        },
+        {
+          "title": "Product Support Specialist, APAC",
+          "department": "GTM",
+          "location": "Australia",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Creative Producer",
+          "department": "GTM",
+          "location": "Europe",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Production Designer",
+          "department": "GTM",
+          "location": "Europe",
+          "posted_at": "2026-08-06"
+        },
+        {
+          "title": "Production Designer",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-08-06"
+        },
+        {
+          "title": "Deal Desk",
+          "department": "Operations",
+          "location": "North America",
+          "posted_at": "2026-08-10"
+        },
+        {
+          "title": "Solutions Engineer, APAC",
+          "department": "GTM",
+          "location": "Singapore",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Product Support Specialist, APAC",
+          "department": "GTM",
+          "location": "Singapore",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Account Executive, Growth",
+          "department": "GTM",
+          "location": "Singapore",
+          "posted_at": "2026-10-06"
+        },
+        {
+          "title": "Account Executive, Enterprise",
+          "department": "GTM",
+          "location": "Singapore",
+          "posted_at": "2026-10-06"
+        },
+        {
+          "title": "Customer Success Manager, APAC",
+          "department": "GTM",
+          "location": "Singapore",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Field Marketing Manager",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Field Marketing Manager, Europe",
+          "department": "GTM",
+          "location": "Europe",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Product Support Specialist, Eastern/Central Time",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Account Executive, Growth (EMEA)",
+          "department": "GTM",
+          "location": "London",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Sales Enablement",
+          "department": "GTM",
+          "location": "North America",
+          "posted_at": "2026-12-01"
+        }
+      ],
+      "hiring_velocity_30d": 4,
+      "hiring_confidence": "high",
+      "ai_readiness_score": 70,
+      "priority": "AI-Ready",
+      "findings": [
+        "No llms-full.txt - no single-file content bundle",
+        "No Schema.org JSON-LD - no machine-readable facts about the organization"
+      ],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [
+        {
+          "fix": "No Schema.org JSON-LD markup found on the homepage (such as Organization, WebSite, Product or LocalBusiness)",
+          "impact": "high",
+          "category": "schema"
+        },
+        {
+          "fix": "No /llms-full.txt found, so there is no single-file bundle of key content for LLM ingestion",
+          "impact": "medium",
+          "category": "llms-full.txt"
+        }
+      ],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 5,
+        "llms-full.txt": 0,
+        "AI bot policy": 15,
+        "sitemap.xml": 10,
+        "Schema.org": 0,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "vercel.com",
+      "company_name": "Vercel",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 15120,
+      "llms_txt_valid": true,
+      "has_llms_full_txt": false,
+      "llms_full_txt_size": 0,
+      "has_robots_txt": true,
+      "robots_ai_policy": "unrestricted",
+      "blocked_ai_bots": [],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 9695,
+      "sitemap_kind": "urlset",
+      "sitemap_truncated": false,
+      "has_schema_org": true,
+      "schema_types": [
+        "Organization",
+        "Service",
+        "SoftwareApplication"
+      ],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "greenhouse",
+      "ats_token": "vercel",
+      "job_count": 84,
+      "job_postings": [
+        {
+          "title": "Commercial Account Executive, Greenfield",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2024-01-09"
+        },
+        {
+          "title": "Enterprise Account Executive",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2024-07-23"
+        },
+        {
+          "title": "Account Executive, Startups, Greenfield",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2025-08-19"
+        },
+        {
+          "title": "Account Executive-Startups, EMEA (French or German Speaker)",
+          "department": "Account Executive",
+          "location": "Hybrid - London",
+          "posted_at": "2026-01-08"
+        },
+        {
+          "title": "Account Executive, Startups, Install Base",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-02-03"
+        },
+        {
+          "title": "Account Executive, Majors (APAC)",
+          "department": "Account Executive",
+          "location": "Hybrid - Sydney",
+          "posted_at": "2026-06-23"
+        },
+        {
+          "title": "Account Executive, Majors",
+          "department": "Account Executive",
+          "location": "Hybrid - London",
+          "posted_at": "2026-05-21"
+        },
+        {
+          "title": "Account Executive, Majors- Install Base (APAC)",
+          "department": "Account Executive",
+          "location": "Hybrid - Sydney",
+          "posted_at": "2026-06-25"
+        },
+        {
+          "title": "Commercial Account Executive, Install Base",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-07-23"
+        },
+        {
+          "title": "Account Executive, Commercial",
+          "department": "Account Executive",
+          "location": "Remote - Germany",
+          "posted_at": "2026-10-22"
+        },
+        {
+          "title": "Manager, Startup Sales - Activations",
+          "department": "Account Executive",
+          "location": "Hybrid - New York City",
+          "posted_at": "2026-11-04"
+        },
+        {
+          "title": "Manager, Startup Sales - Greenfield",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-11-04"
+        },
+        {
+          "title": "Manager, Startup Sales - Install Base",
+          "department": "Account Executive",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-11-04"
+        },
+        {
+          "title": "Senior Accountant",
+          "department": "Controllership",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-10-09"
+        },
+        {
+          "title": "Senior Strategic Sourcing Manager - Engineering",
+          "department": "Controllership",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-16"
+        },
+        {
+          "title": "Software Engineer, Website",
+          "department": "Design",
+          "location": "Hybrid - New York City",
+          "posted_at": "2025-12-11"
+        },
+        {
+          "title": "Software Engineer, CDN",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2024-05-28"
+        },
+        {
+          "title": "Software Engineer, AI Gateway",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-02-12"
+        },
+        {
+          "title": "Software Engineer, CDN Content",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-07-07"
+        },
+        {
+          "title": "Engineering Manager, Dashboard",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-09-22"
+        },
+        {
+          "title": "Software Engineer - Next.js",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-09-02"
+        },
+        {
+          "title": "Software Engineer, Runtimes",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-19"
+        },
+        {
+          "title": "Software Engineer, Backend",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-11-04"
+        },
+        {
+          "title": "Software Engineer, Platform",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-09-16"
+        },
+        {
+          "title": "Software Engineer, Agentic Infrastructure",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-09-17"
+        },
+        {
+          "title": "Software Engineer, Tasks",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Engineering Director, Vercel for Platforms",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Member of Technical Staff, Financial Data",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-10-22"
+        },
+        {
+          "title": "Software Engineer, Compute",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-02"
+        },
+        {
+          "title": "Software Engineer, Connect",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Software Engineer, Agent Auth",
+          "department": "Engineering",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Software Engineer, Vercel Agent",
+          "department": "Engineering",
+          "location": "Hybrid - New York City",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Senior Deal Desk Analyst",
+          "department": "Field Readiness",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-08-25"
+        },
+        {
+          "title": "Senior Deal Desk Analyst, EMEA",
+          "department": "Field Readiness",
+          "location": "Hybrid - London",
+          "posted_at": "2026-10-14"
+        },
+        {
+          "title": "Sales Strategy & Operations, Enterprise",
+          "department": "Field Readiness",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "Strategy and Planning Lead",
+          "department": "Field Readiness",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "Strategic Finance Manager, Product",
+          "department": "Finance",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-06-10"
+        },
+        {
+          "title": "IT Operations Engineer",
+          "department": "IT",
+          "location": "Hybrid - New York City",
+          "posted_at": "2026-09-08"
+        },
+        {
+          "title": "Senior Legal Counsel, Product",
+          "department": "Legal",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-01-26"
+        },
+        {
+          "title": "Senior Brand Designer",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2025-07-08"
+        },
+        {
+          "title": "Performance Marketing Manager",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-06-08"
+        },
+        {
+          "title": "Integrated Campaigns Manager",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-07-31"
+        },
+        {
+          "title": "Senior Integrated Campaigns Manager",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-07-22"
+        },
+        {
+          "title": "Presentation Designer",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-07-30"
+        },
+        {
+          "title": "Internal Communications Manager",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Community Manager, Experiential Marketing",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-10-22"
+        },
+        {
+          "title": "Field Marketing Manager, Enterprise",
+          "department": "Marketing",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-17"
+        },
+        {
+          "title": "Developer Experiences Manager",
+          "department": "Marketing",
+          "location": "Hybrid - London",
+          "posted_at": "2026-11-24"
+        },
+        {
+          "title": "Strategic Cloud Partnerships Lead",
+          "department": "Partnerships",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-03-12"
+        },
+        {
+          "title": "Senior Partner Programs Manager",
+          "department": "Partnerships",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-09-11"
+        },
+        {
+          "title": "Strategic Product Partnerships Lead",
+          "department": "Partnerships",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-09-11"
+        },
+        {
+          "title": "Partner Solutions Engineer",
+          "department": "Partnerships",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-09-22"
+        },
+        {
+          "title": "Director, Partner Marketing",
+          "department": "Partnerships",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-11-21"
+        },
+        {
+          "title": "Recruiting Coordinator (Contract)",
+          "department": "People",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2025-10-22"
+        },
+        {
+          "title": "Senior HR Business Partner, G&A",
+          "department": "People",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-06-16"
+        },
+        {
+          "title": "Workday Integrations Developer",
+          "department": "People",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-08-07"
+        },
+        {
+          "title": "Senior Recruiter",
+          "department": "People",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-09-22"
+        },
+        {
+          "title": "People Systems Manager, Workday",
+          "department": "People",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-10-09"
+        },
+        {
+          "title": "Product Manager, Observability",
+          "department": "Product",
+          "location": "Hybrid - New York City",
+          "posted_at": "2026-08-20"
+        },
+        {
+          "title": "Product Manager, Dashboard",
+          "department": "Product",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Product Manager, Networking + CDN",
+          "department": "Product",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-09-28"
+        },
+        {
+          "title": "Product Manager, Software Factory",
+          "department": "Product",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-09-29"
+        },
+        {
+          "title": "Product Manager, Storage",
+          "department": "Product",
+          "location": "Hybrid - San Francisco",
+          "posted_at": "2026-10-20"
+        },
+        {
+          "title": "Forward-Deployed Engineer",
+          "department": "Professional Services",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-01-07"
+        },
+        {
+          "title": "Forward-Deployed Engineer",
+          "department": "Professional Services",
+          "location": "Hybrid - London, Berlin",
+          "posted_at": "2026-01-22"
+        },
+        {
+          "title": "Senior Technical Account Manager",
+          "department": "Professional Services",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-07-10"
+        },
+        {
+          "title": "Head of Professional Services",
+          "department": "Professional Services",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-07-20"
+        },
+        {
+          "title": "Senior Technical Account Manager",
+          "department": "Professional Services",
+          "location": "Hybrid - London, Berlin",
+          "posted_at": "2026-07-21"
+        },
+        {
+          "title": "Manager, Technical Account Management",
+          "department": "Professional Services",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-11-24"
+        },
+        {
+          "title": "Business Development Representative, Majors",
+          "department": "Sales Development",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2024-01-03"
+        },
+        {
+          "title": "Business Development Representative, UK&I",
+          "department": "Sales Development",
+          "location": "Hybrid - London",
+          "posted_at": "2025-06-05"
+        },
+        {
+          "title": "Technical Business Development Representative",
+          "department": "Sales Development",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-10-30"
+        },
+        {
+          "title": "GRC Analyst",
+          "department": "Security G&A",
+          "location": "Hybrid - San Francisco, New York City, London",
+          "posted_at": "2026-07-02"
+        },
+        {
+          "title": "Software Engineer, Trust & Safety",
+          "department": "Security R&D",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2025-09-12"
+        },
+        {
+          "title": "Security Software Engineer, IAM",
+          "department": "Security R&D",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-06-25"
+        },
+        {
+          "title": "Security Engineer, Cloud",
+          "department": "Security R&D",
+          "location": "Remote - United States",
+          "posted_at": "2026-06-26"
+        },
+        {
+          "title": "Product Security Engineer",
+          "department": "Security R&D",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-06-26"
+        },
+        {
+          "title": "Machine Learning Engineer, Trust & Safety",
+          "department": "Security R&D",
+          "location": "Hybrid - San Francisco, New York City",
+          "posted_at": "2026-10-09"
+        },
+        {
+          "title": "Security Software Engineer, Detection & Response",
+          "department": "Security R&D",
+          "location": "Remote - United States",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "Solutions Architect",
+          "department": "Solution Architects",
+          "location": "Hybrid - London, Berlin",
+          "posted_at": "2026-02-09"
+        },
+        {
+          "title": "Solutions Architect",
+          "department": "Solution Architects",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-02-18"
+        },
+        {
+          "title": "Head of Solutions Architecture, EMEA",
+          "department": "Solution Architects",
+          "location": "Hybrid - London, Berlin",
+          "posted_at": "2026-09-15"
+        },
+        {
+          "title": "Head of Solutions Architecture, Startups",
+          "department": "Solution Architects",
+          "location": "Hybrid - San Francisco, New York City, Austin",
+          "posted_at": "2026-07-20"
+        },
+        {
+          "title": "Customer Support Engineer",
+          "department": "Support",
+          "location": "Remote - Australia",
+          "posted_at": "2026-10-21"
+        }
+      ],
+      "hiring_velocity_30d": 14,
+      "hiring_confidence": "high",
+      "ai_readiness_score": 85,
+      "priority": "Best-in-Class",
+      "findings": [
+        "No llms-full.txt - no single-file content bundle"
+      ],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [
+        {
+          "fix": "No /llms-full.txt found, so there is no single-file bundle of key content for LLM ingestion",
+          "impact": "medium",
+          "category": "llms-full.txt"
+        }
+      ],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 5,
+        "llms-full.txt": 0,
+        "AI bot policy": 15,
+        "sitemap.xml": 10,
+        "Schema.org": 15,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "shopify.com",
+      "company_name": "Shopify",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 12642,
+      "llms_txt_valid": true,
+      "has_llms_full_txt": true,
+      "llms_full_txt_size": 18985,
+      "has_robots_txt": true,
+      "robots_ai_policy": "unrestricted",
+      "blocked_ai_bots": [],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 547,
+      "sitemap_kind": "urlset",
+      "sitemap_truncated": false,
+      "has_schema_org": true,
+      "schema_types": [
+        "SiteNavigationElement"
+      ],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "careers_page",
+      "ats_token": "",
+      "job_count": 26,
+      "job_postings": [
+        {
+          "title": "Pro esports Player and Engineer",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Build the product",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Applied Machine Learning Engineering Managers",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Applied Machine Learning Engineers",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager - Cloud Systems",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager - Design Systems",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager - Edge Infrastructure",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager -ML Optimization",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager - ML Platform",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager- Ruby and Rails Infrastructure",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager - Shopify Mobile",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Engineering Manager - Streaming Foundations",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Machine Learning Applied Scientists",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Machine Learning Engineer - Ads",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Machine  Learning Engineer - Recommendations",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Machine  Learning Engineer - Search",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Engineer - Core MySQL, Database Platform",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Engineer - Privacy Engineering",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Infra Engineer - Events Platform",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Infrastructure Engineer - Database Platform",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Infrastructure Engineer - Streaming Compute",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Infrastructure Engineer - Streaming Services/Materialization Platform",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Privacy Compliance Engineer",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Senior Security Compliance Engineer",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Apprentice Product Manager Program",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        }
+      ],
+      "hiring_velocity_30d": null,
+      "hiring_confidence": "low",
+      "ai_readiness_score": 95,
+      "priority": "Best-in-Class",
+      "findings": [],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 5,
+        "llms-full.txt": 10,
+        "AI bot policy": 15,
+        "sitemap.xml": 10,
+        "Schema.org": 15,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "cloudflare.com",
+      "company_name": "Cloudflare",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 17173,
+      "llms_txt_valid": true,
+      "has_llms_full_txt": true,
+      "llms_full_txt_size": 169547,
+      "has_robots_txt": true,
+      "robots_ai_policy": "unrestricted",
+      "blocked_ai_bots": [],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 1072,
+      "sitemap_kind": "urlset",
+      "sitemap_truncated": false,
+      "has_schema_org": true,
+      "schema_types": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "careers_page",
+      "ats_token": "",
+      "job_count": 1,
+      "job_postings": [
+        {
+          "title": "Lead with empathy",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        }
+      ],
+      "hiring_velocity_30d": null,
+      "hiring_confidence": "low",
+      "ai_readiness_score": 95,
+      "priority": "Best-in-Class",
+      "findings": [],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 5,
+        "llms-full.txt": 10,
+        "AI bot policy": 15,
+        "sitemap.xml": 10,
+        "Schema.org": 15,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "notion.so",
+      "company_name": "Notion",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 6780,
+      "llms_txt_valid": false,
+      "has_llms_full_txt": false,
+      "llms_full_txt_size": 0,
+      "has_robots_txt": true,
+      "robots_ai_policy": "unrestricted",
+      "blocked_ai_bots": [],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 169,
+      "sitemap_kind": "index",
+      "sitemap_truncated": false,
+      "has_schema_org": false,
+      "schema_types": [],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "ashby",
+      "ats_token": "notion",
+      "job_count": 177,
+      "job_postings": [
+        {
+          "title": "Head of Global Security Assurance",
+          "department": "Security",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-25"
+        },
+        {
+          "title": "Software Engineer, AI Connections (Developer Platform)",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-08-24"
+        },
+        {
+          "title": "Business Development Representative, New York",
+          "department": "Early Career",
+          "location": "New York, New York",
+          "posted_at": "2026-04-02"
+        },
+        {
+          "title": "Business Development Representative, San Francisco",
+          "department": "Early Career",
+          "location": "San Francisco, California",
+          "posted_at": "2026-04-01"
+        },
+        {
+          "title": "Business Development Representative",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2025-07-25"
+        },
+        {
+          "title": "Forward Deployed Engineer, GTM, AMER",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2025-08-07"
+        },
+        {
+          "title": "Manager, Sales Development",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-10-13"
+        },
+        {
+          "title": "Outcomes Architect Manager",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-23"
+        },
+        {
+          "title": "Sales Recruiter",
+          "department": "People",
+          "location": "New York, New York",
+          "posted_at": "2026-08-25"
+        },
+        {
+          "title": "Solutions Consultant Manager, Commercial (Sales Leadership)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-11-25"
+        },
+        {
+          "title": "Commercial Solutions Consultant",
+          "department": "Sales",
+          "location": "Singapore",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Engineering Manager, Mobile AI",
+          "department": "Engineering",
+          "location": "New York, New York",
+          "posted_at": "2026-05-21"
+        },
+        {
+          "title": "Solutions Consultant Manager, Enterprise (Sales Leadership)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-08-05"
+        },
+        {
+          "title": "General Manager, DACH",
+          "department": "Sales",
+          "location": "Munich, Germany",
+          "posted_at": "2026-08-20"
+        },
+        {
+          "title": "Security Engineer, Detection and Response",
+          "department": "Security",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-28"
+        },
+        {
+          "title": "Forward Deployed Engineer",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-06-11"
+        },
+        {
+          "title": "Product Operations Manager",
+          "department": "User Research and Product Operations",
+          "location": "San Francisco, California",
+          "posted_at": "2026-02-12"
+        },
+        {
+          "title": "Business Development Representative",
+          "department": "Sales",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-04-03"
+        },
+        {
+          "title": "Technical Education Specialist",
+          "department": "Customer Experience",
+          "location": "New York, New York",
+          "posted_at": "2026-09-11"
+        },
+        {
+          "title": "Business Development Manager, Product & Platform",
+          "department": "Product Management",
+          "location": "New York, New York",
+          "posted_at": "2026-07-02"
+        },
+        {
+          "title": "Software Engineer, Collections Experience",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-04-23"
+        },
+        {
+          "title": "Enterprise Technical Support Engineer",
+          "department": "Customer Experience",
+          "location": "San Francisco, California",
+          "posted_at": "2026-04-27"
+        },
+        {
+          "title": "Business Development Representative",
+          "department": "Sales",
+          "location": "Sydney, Australia",
+          "posted_at": "2026-08-13"
+        },
+        {
+          "title": "Lifecycle Marketing Manager, Campaign Strategy & Execution",
+          "department": "Marketing",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-14"
+        },
+        {
+          "title": "Software Engineer, Early Career (AI)",
+          "department": "Early Career",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-06"
+        },
+        {
+          "title": "Regional Partner Manager, DACH",
+          "department": "Sales",
+          "location": "Munich, Germany",
+          "posted_at": "2026-05-28"
+        },
+        {
+          "title": "Business Development Representative, CEE",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-30"
+        },
+        {
+          "title": "Software Engineer, AI Product Security",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-06-09"
+        },
+        {
+          "title": "People Analytics Lead - Recruiting",
+          "department": "People",
+          "location": "New York, New York",
+          "posted_at": "2026-06-11"
+        },
+        {
+          "title": "Head of Early Career Recruiting",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-06-22"
+        },
+        {
+          "title": "Software Engineer, Growth (Early Career)",
+          "department": "Early Career",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-06"
+        },
+        {
+          "title": "Manager, Solutions Consultants, UKI",
+          "department": "Sales",
+          "location": "London, United Kingdom",
+          "posted_at": "2026-09-18"
+        },
+        {
+          "title": "Recruiting Program Manager",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-06-30"
+        },
+        {
+          "title": "Head of Demand Engine",
+          "department": "Marketing",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-28"
+        },
+        {
+          "title": "Enterprise Solutions Consultant (New York, NY)",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-11-17"
+        },
+        {
+          "title": "Lead Product Marketing Manager, Core Product",
+          "department": "Marketing",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Regional Partner Manager, UK",
+          "department": "Sales",
+          "location": "London, United Kingdom",
+          "posted_at": "2026-07-15"
+        },
+        {
+          "title": "Solutions Consultant, Mid Market, MEA",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Product Support Specialist",
+          "department": "Customer Experience",
+          "location": "Hyderabad, India",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, France",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-25"
+        },
+        {
+          "title": "Commercial Solutions Consultant, San Francisco",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Mid-Market Solutions Consultant, New York",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Enterprise Solutions Consultant (Atlanta, GA)",
+          "department": "Sales",
+          "location": "Atlanta, Georgia",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Mid-Market Solutions Consultant, San Francisco",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Enterprise Solutions Consultant, San Francisco",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Commercial Solutions Consultant, New York",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Enterprise Solutions Consultant",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Enterprise Solutions Consultant",
+          "department": "Sales",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Mid-Market Solutions Consultant",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Forward Deployed Architect",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Commercial Solutions Consultant",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-07-27"
+        },
+        {
+          "title": "Enterprise Outcomes Architect (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "New York, New York",
+          "posted_at": "2026-07-28"
+        },
+        {
+          "title": "Outcomes Architect, CEE (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-07-28"
+        },
+        {
+          "title": "[Contract] Language Training Specialist - Japanese",
+          "department": "Customer Experience",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-08-14"
+        },
+        {
+          "title": "Commercial Outcomes Architect (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-29"
+        },
+        {
+          "title": "Enterprise Outcomes Architect",
+          "department": "Outcomes Architect",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-07-29"
+        },
+        {
+          "title": "Commercial Outcomes Architect",
+          "department": "Outcomes Architect",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-07-29"
+        },
+        {
+          "title": "SMB Marketing Manager",
+          "department": "Marketing",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-08-03"
+        },
+        {
+          "title": "Outcomes Growth Strategy and Programs Lead",
+          "department": "Outcomes Architect",
+          "location": "San Francisco, California",
+          "posted_at": "2026-07-31"
+        },
+        {
+          "title": "Chief of Staff, Sales",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-01"
+        },
+        {
+          "title": "GTM Recruiter, Tokyo",
+          "department": "People",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Business Development Representative, UKI",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-05"
+        },
+        {
+          "title": "Manager, Solutions Consultants, France",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2026-08-05"
+        },
+        {
+          "title": "Manager, Solutions Consultants, DACH",
+          "department": "Sales",
+          "location": "Munich, Germany",
+          "posted_at": "2026-08-05"
+        },
+        {
+          "title": "Commercial Solutions Consultant",
+          "department": "Sales",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-08-06"
+        },
+        {
+          "title": "Business Development Representative, DACH",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-06"
+        },
+        {
+          "title": "Business Development Representative, France",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-06"
+        },
+        {
+          "title": "GTM Pricing & Packaging Lead, Commercial Operations",
+          "department": "Revenue Operations & Strategy",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-17"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, France",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2026-11-02"
+        },
+        {
+          "title": "Campaign Lead, Brand",
+          "department": "Marketing",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Software Engineer, Product Infrastructure",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-08-10"
+        },
+        {
+          "title": "Sales Strategy & Operations Manager, APAC",
+          "department": "Revenue Operations & Strategy",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Outcomes Architect, Italy (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-12"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, Benelux",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Software Engineer Intern (Summer 2027)",
+          "department": "Early Career",
+          "location": "San Francisco, California",
+          "posted_at": "2026-08-14"
+        },
+        {
+          "title": "Software Engineer, New Grad (Dec 2026)",
+          "department": "Early Career",
+          "location": "San Francisco, California",
+          "posted_at": "2026-08-14"
+        },
+        {
+          "title": "Forward Deployed Architect",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-14"
+        },
+        {
+          "title": "Business Development Representative, Benelux",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-08-20"
+        },
+        {
+          "title": "Mid-Market Outcomes Architect (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "San Francisco, California",
+          "posted_at": "2026-08-19"
+        },
+        {
+          "title": "Executive Operations Partner - EPD (Executive Assistant)",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-30"
+        },
+        {
+          "title": "General Manager, France",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2026-08-21"
+        },
+        {
+          "title": "Forward Deployed Engineer, India",
+          "department": "Sales",
+          "location": "Hyderabad, India",
+          "posted_at": "2026-09-15"
+        },
+        {
+          "title": "Mid-Market Solutions Consultant",
+          "department": "Sales",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-08-26"
+        },
+        {
+          "title": "Forward Deployed Architect",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-08-26"
+        },
+        {
+          "title": "Head of Onboarding & Enablement Programs",
+          "department": "Revenue Operations & Strategy",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-01"
+        },
+        {
+          "title": "GTM Compensation Lead, Commercial Operations",
+          "department": "Revenue Operations & Strategy",
+          "location": "San Francisco, California",
+          "posted_at": "2026-08-31"
+        },
+        {
+          "title": "Mid-Market Outcomes Architect",
+          "department": "Outcomes Architect",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-09-01"
+        },
+        {
+          "title": "Senior Field Marketer",
+          "department": "Marketing",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Commercial Counsel",
+          "department": "Legal",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-01"
+        },
+        {
+          "title": "Brand Designer, Creative Studio",
+          "department": "Marketing",
+          "location": "New York, New York",
+          "posted_at": "2026-09-03"
+        },
+        {
+          "title": "Manager, Forward Deployed Engineer",
+          "department": "Sales",
+          "location": "London, United Kingdom",
+          "posted_at": "2026-09-09"
+        },
+        {
+          "title": "Business Operations & Strategy",
+          "department": "Finance",
+          "location": "San Francisco, California",
+          "posted_at": "2026-12-01"
+        },
+        {
+          "title": "Software Engineer, User Database Infrastructure",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-16"
+        },
+        {
+          "title": "Technical Program Manager, EPD",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Engineering Manager, Data Platform Foundations",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-21"
+        },
+        {
+          "title": "Enablement Program Manager, Japan and Korea",
+          "department": "Revenue Operations & Strategy",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-10-26"
+        },
+        {
+          "title": "Software Engineer, Mobile Platform (iOS)",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-01"
+        },
+        {
+          "title": "Strategic Finance, Corporate",
+          "department": "Finance",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-21"
+        },
+        {
+          "title": "People Partner, EPD",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Senior Tax Accountant",
+          "department": "Finance",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-22"
+        },
+        {
+          "title": "Security Engineer, Detection and Response",
+          "department": "Security",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-09-28"
+        },
+        {
+          "title": "Talent Management",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Solutions Consultant Manager, Mid-Market (Sales Leadership)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-10-22"
+        },
+        {
+          "title": "Outcomes Architect, MEA (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-09-25"
+        },
+        {
+          "title": "Product Manager, Connections",
+          "department": "Product Management",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-14"
+        },
+        {
+          "title": "Solutions Consultant, Commercial,  Nordics",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-09-28"
+        },
+        {
+          "title": "Forward Deployed Architect",
+          "department": "Sales",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-10-01"
+        },
+        {
+          "title": "Software Engineer, Mobile Core (Android)",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-01"
+        },
+        {
+          "title": "Head of Sales Recruiting, AMER",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-02"
+        },
+        {
+          "title": "Payroll Analyst, AMER",
+          "department": "Finance",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-02"
+        },
+        {
+          "title": "Recruiting Coordinator, Tokyo",
+          "department": "People",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-10-14"
+        },
+        {
+          "title": "Talent Sourcer",
+          "department": "People",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-10-08"
+        },
+        {
+          "title": "Global Mobility Manager",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-11"
+        },
+        {
+          "title": "Recruiting Coordinator,  AMER",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-07"
+        },
+        {
+          "title": "Global Demo Engineer",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-09"
+        },
+        {
+          "title": "Outcomes Architect, France (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Paris, France",
+          "posted_at": "2026-10-20"
+        },
+        {
+          "title": "Business Systems Engineer",
+          "department": "Business Technology",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-29"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, Benelux",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Software Engineer, Developer Platform",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, Nordics",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, Italy",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-20"
+        },
+        {
+          "title": "Software Engineer, Web Infrastructure",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-09"
+        },
+        {
+          "title": "AI Product Manager, Growth Marketing",
+          "department": "Marketing",
+          "location": "New York, New York",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Growth Engineer, Startups & SMBs",
+          "department": "Marketing",
+          "location": "New York, New York",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Outcomes Architect, Nordics (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-12"
+        },
+        {
+          "title": "Onboarding Enablement Manager, APAC",
+          "department": "Revenue Operations & Strategy",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-11-05"
+        },
+        {
+          "title": "Data Engineer, Product",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-28"
+        },
+        {
+          "title": "Staff Accountant",
+          "department": "Finance",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-22"
+        },
+        {
+          "title": "Design Engineer, Notion.com",
+          "department": "Marketing",
+          "location": "New York, New York",
+          "posted_at": "2026-11-23"
+        },
+        {
+          "title": "Business Recruiter, Foundation (G&A)",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-10-28"
+        },
+        {
+          "title": "Commercial Outcomes Architect [12-Month Contract]",
+          "department": "Outcomes Architect",
+          "location": "Sydney, Australia",
+          "posted_at": "2026-10-29"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, UKI",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-28"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, UKI",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-28"
+        },
+        {
+          "title": "Outcomes Architect, UKI (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-30"
+        },
+        {
+          "title": "Outcomes Architect, DACH (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-10-30"
+        },
+        {
+          "title": "Manager, Commercial Outcome Architects (Customer Success)",
+          "department": "Outcomes Architect",
+          "location": "New York, New York",
+          "posted_at": "2026-11-02"
+        },
+        {
+          "title": "Manager, Forward Deployed Architect, Japan & Korea",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-11-20"
+        },
+        {
+          "title": "Mid-Market Solutions Consultant",
+          "department": "Sales",
+          "location": "Singapore",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Software Engineer, Growth",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-04"
+        },
+        {
+          "title": "Solutions Consultant Manager",
+          "department": "Sales",
+          "location": "Singapore",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Business Development Representative",
+          "department": "Sales",
+          "location": "Singapore",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Outcomes Architect Manager",
+          "department": "Customer Experience",
+          "location": "Singapore",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, CEE",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-05"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, DACH",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-05"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, DACH",
+          "department": "Sales",
+          "location": "Munich, Germany",
+          "posted_at": "2026-11-05"
+        },
+        {
+          "title": "Software Engineering Intern, Frontend (Summer 2027)",
+          "department": "Early Career",
+          "location": "New York, New York",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Software Engineering Intern, iOS (Summer 2027)",
+          "department": "Early Career",
+          "location": "New York, New York",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Solutions Consultant, Enterprise, Nordics",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, CEE",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Business Development Representative, MEDIT",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Solutions Consultant, Enterprise, MEDIT",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Solutions Consultant, Commercial, MEA",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Business Development Representative, Nordics",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Americas Workplace Lead",
+          "department": "People",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "Revenue Enablement Program Manager, AMER",
+          "department": "Revenue Operations & Strategy",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Product Design Intern (Summer 2027)",
+          "department": "Early Career",
+          "location": "New York, New York",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Outcomes Architect Manager, MEDIT",
+          "department": "Outcomes Architect",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-12"
+        },
+        {
+          "title": "Market Researcher",
+          "department": "User Research and Product Operations",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-17"
+        },
+        {
+          "title": "Software Engineer, Collections Infra",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-19"
+        },
+        {
+          "title": "GTM Recruiter, Singapore",
+          "department": "People",
+          "location": "Singapore",
+          "posted_at": "2026-11-11"
+        },
+        {
+          "title": "Field & Events Marketing Manager",
+          "department": "Marketing",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-11-12"
+        },
+        {
+          "title": "Sales Strategy and Operations Manager, EMEA",
+          "department": "Revenue Operations & Strategy",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Solutions Consultant, Mid Market, UKI",
+          "department": "Sales",
+          "location": "London, United Kingdom",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Forward Deployed Architect",
+          "department": "Sales",
+          "location": "London, United Kingdom",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market, Spain",
+          "department": "Sales",
+          "location": "Dublin, Ireland",
+          "posted_at": "2026-11-23"
+        },
+        {
+          "title": "CX Systems & Automation Lead",
+          "department": "Customer Experience",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Solutions Consultant, Enterprise, France",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2026-11-20"
+        },
+        {
+          "title": "Senior Principal Risk Analyst",
+          "department": "Security",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-21"
+        },
+        {
+          "title": "Manager, Commercial Solutions Consultant",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "Staff Software Engineer, AI Agents",
+          "department": "Engineering",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-25"
+        },
+        {
+          "title": "Outcomes Architect",
+          "department": "Outcomes Architect",
+          "location": "Singapore",
+          "posted_at": "2026-11-25"
+        },
+        {
+          "title": "Manager, Mid-Market Solutions Consultants",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-12-01"
+        },
+        {
+          "title": "Manager, Mid-Market Solutions Consultants",
+          "department": "Sales",
+          "location": "New York, New York",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "Field Experience & Workflows Enablement Manager",
+          "department": "Revenue Operations & Strategy",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "Manager, Commercial Solutions Consultants",
+          "department": "Sales",
+          "location": "San Francisco, California",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "General Manager, UKI",
+          "department": "Sales",
+          "location": "London, United Kingdom",
+          "posted_at": "2026-11-30"
+        },
+        {
+          "title": "Head of Field Strategy & Operations",
+          "department": "Revenue Operations & Strategy",
+          "location": "New York, New York",
+          "posted_at": "2026-12-01"
+        }
+      ],
+      "hiring_velocity_30d": 59,
+      "hiring_confidence": "high",
+      "ai_readiness_score": 65,
+      "priority": "AI-Ready",
+      "findings": [
+        "llms.txt exists but fails spec - missing H1 or link list; AI crawlers may ignore it",
+        "No llms-full.txt - no single-file content bundle",
+        "No Schema.org JSON-LD - no machine-readable facts about the organization"
+      ],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [
+        {
+          "fix": "No Schema.org JSON-LD markup found on the homepage (such as Organization, WebSite, Product or LocalBusiness)",
+          "impact": "high",
+          "category": "schema"
+        },
+        {
+          "fix": "The llms.txt does not follow the spec format (needs an H1 title and a - [title](url) link list)",
+          "impact": "medium",
+          "category": "llms.txt"
+        },
+        {
+          "fix": "No /llms-full.txt found, so there is no single-file bundle of key content for LLM ingestion",
+          "impact": "medium",
+          "category": "llms-full.txt"
+        }
+      ],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 0,
+        "llms-full.txt": 0,
+        "AI bot policy": 15,
+        "sitemap.xml": 10,
+        "Schema.org": 0,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "figma.com",
+      "company_name": "Figma",
+      "homepage_status": 200,
+      "has_llms_txt": false,
+      "llms_txt_size": 0,
+      "llms_txt_valid": false,
+      "has_llms_full_txt": false,
+      "llms_full_txt_size": 0,
+      "has_robots_txt": true,
+      "robots_ai_policy": "selective",
+      "blocked_ai_bots": [
+        "GPTBot",
+        "ClaudeBot",
+        "Google-Extended",
+        "CCBot",
+        "Bytespider",
+        "cohere-ai",
+        "FacebookBot"
+      ],
+      "allowed_ai_bots": [
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Applebot-Extended",
+        "Meta-ExternalAgent"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 14,
+      "sitemap_kind": "index",
+      "sitemap_truncated": false,
+      "has_schema_org": true,
+      "schema_types": [
+        "Organization"
+      ],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "greenhouse",
+      "ats_token": "figma",
+      "job_count": 137,
+      "job_postings": [
+        {
+          "title": "Distribution Partner Manager",
+          "department": "Business Development",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-02-28"
+        },
+        {
+          "title": "Manager, Distribution Partnerships",
+          "department": "Business Development",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-07-20"
+        },
+        {
+          "title": "Product Partner Manager, Scaled",
+          "department": "Business Development",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "Director, Governance Risk & Compliance",
+          "department": "Business Operations",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-14"
+        },
+        {
+          "title": "Business Systems Architect",
+          "department": "Business Operations",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-26"
+        },
+        {
+          "title": "Data & Integration Engineer, Business Systems",
+          "department": "Business Operations",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "AI Engineer, Internal Tools",
+          "department": "Business Operations",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "Strategic Finance",
+          "department": "Business Operations",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Manager, Strategic Finance",
+          "department": "Business Operations",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-13"
+        },
+        {
+          "title": "Executive Assistant, CEO",
+          "department": "Business Operations",
+          "location": "San Francisco, CA",
+          "posted_at": "2026-11-12"
+        },
+        {
+          "title": "Support Engineer, AI Infrastructure & Tooling",
+          "department": "Customer Operations and Support",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-02-13"
+        },
+        {
+          "title": "Voice of the Customer Program Manager",
+          "department": "Customer Operations and Support",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-06-04"
+        },
+        {
+          "title": "Business Systems Analyst",
+          "department": "Customer Operations and Support",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-07"
+        },
+        {
+          "title": "Product Support Specialist (Bengaluru, India)",
+          "department": "Customer Operations and Support",
+          "location": "Bengaluru, India",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Technical Operations & Insights Analyst",
+          "department": "Customer Operations and Support",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Product Designer, AI Models",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-11-21"
+        },
+        {
+          "title": "Product Designer, CMS",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-07-29"
+        },
+        {
+          "title": "Director, Product Design - AI & Context",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-22"
+        },
+        {
+          "title": "Researcher - Rapid Research",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Researcher, Figma Design",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-05"
+        },
+        {
+          "title": "Product Builder, AI Insights",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Product Designer, Core Experience",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-26"
+        },
+        {
+          "title": "Researcher, AI Evaluations",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-09"
+        },
+        {
+          "title": "Product Designer, Growth",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-16"
+        },
+        {
+          "title": "Director, Product Design - Systems & Infrastructure",
+          "department": "Design",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-16"
+        },
+        {
+          "title": "Software Engineer Intern (Summer 2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-09-14"
+        },
+        {
+          "title": "Software Engineer Intern (London, United Kingdom) (Summer 2027)",
+          "department": "Early Career",
+          "location": "London, England",
+          "posted_at": "2026-09-14"
+        },
+        {
+          "title": "Early Career, Inside Sales Representative (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-10-11"
+        },
+        {
+          "title": "Data Engineer Intern (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-09-23"
+        },
+        {
+          "title": "Product Design Intern (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-09-14"
+        },
+        {
+          "title": "PhD Intern, Data Science (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-09-21"
+        },
+        {
+          "title": "PhD Intern, AI Applied Scientist (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-10-05"
+        },
+        {
+          "title": "PhD Intern, Software Engineer - Graphics (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-10-13"
+        },
+        {
+          "title": "PhD Intern, Security Engineer (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-10-29"
+        },
+        {
+          "title": "PhD Intern, Software Engineer - Interaction Design (2027)",
+          "department": "Early Career",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-11-04"
+        },
+        {
+          "title": "Software Engineer - Machine Learning",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-02"
+        },
+        {
+          "title": "Software Engineer - Data Infrastructure",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-02"
+        },
+        {
+          "title": "Software Engineer - AI Product (London, United Kingdom)",
+          "department": "Engineering",
+          "location": "London, England",
+          "posted_at": "2025-06-02"
+        },
+        {
+          "title": "Software Engineer - AI Product",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-02"
+        },
+        {
+          "title": "Software Engineer - C++",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-02"
+        },
+        {
+          "title": "Software Engineer - Distributed Systems",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-02"
+        },
+        {
+          "title": "Software Engineer - AI Platforms",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-11-01"
+        },
+        {
+          "title": "Software Engineer - Full Stack",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-11-01"
+        },
+        {
+          "title": "AI Applied Scientist",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-12-17"
+        },
+        {
+          "title": "Manager, Software Engineering - Billing",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-12-01"
+        },
+        {
+          "title": "Software Engineer - Developer Experience",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-02-04"
+        },
+        {
+          "title": "Manager, Software Engineering - AI Observability",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-02-27"
+        },
+        {
+          "title": "Security Engineer",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-03-16"
+        },
+        {
+          "title": "Manager, Software Engineering - DevEx AI Tools",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-06-03"
+        },
+        {
+          "title": "Technical Program Manager - Infrastructure",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-06-12"
+        },
+        {
+          "title": "Director, Data Science",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-07-31"
+        },
+        {
+          "title": "Manager, Software Engineering - AI Infrastructure",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Forward Deployed Engineer",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-08-25"
+        },
+        {
+          "title": "Security Scientist",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-09"
+        },
+        {
+          "title": "Manager, Software Engineering - Production Engineering",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Manager, Software Engineering - External Platform",
+          "department": "Engineering",
+          "location": "New York, NY \u2022 United States",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Manager, Software Engineering - AI Design Systems",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-29"
+        },
+        {
+          "title": "Manager, Software Engineering - UX Platform",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-28"
+        },
+        {
+          "title": "Applied Data Researcher",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-12"
+        },
+        {
+          "title": "Software Engineer - Application Platform",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Technical Program Manager, AI",
+          "department": "Engineering",
+          "location": "New York, NY \u2022 United States",
+          "posted_at": "2026-11-17"
+        },
+        {
+          "title": "Data Scientist, Marketing",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-23"
+        },
+        {
+          "title": "Executive Assistant, Engineering",
+          "department": "Engineering",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-12-01"
+        },
+        {
+          "title": "Software Engineer - Figma Weave (Tel Aviv, Israel)",
+          "department": "Figma Weave",
+          "location": "Tel Aviv, Israel",
+          "posted_at": "2026-06-17"
+        },
+        {
+          "title": "Product Marketing Manager - Figma Weave (Tel Aviv, Israel)",
+          "department": "Figma Weave",
+          "location": "Tel Aviv, Israel",
+          "posted_at": "2026-07-09"
+        },
+        {
+          "title": "Manager, Customer Success - Figma Weave (New York, United States)",
+          "department": "Figma Weave",
+          "location": "New York, NY",
+          "posted_at": "2026-10-26"
+        },
+        {
+          "title": "Customer Success Manager - Figma Weave (New York, United States)",
+          "department": "Figma Weave",
+          "location": "New York, NY \u2022 United States",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "Customer Success Manager - Figma Weave  (London, United Kingdom)",
+          "department": "Figma Weave",
+          "location": "London, England",
+          "posted_at": "2026-10-26"
+        },
+        {
+          "title": "Senior Account Executive - Figma Weave",
+          "department": "Figma Weave",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Account Executive - Figma Weave (London, United Kingdom)",
+          "department": "Figma Weave",
+          "location": "London, England",
+          "posted_at": "2026-11-06"
+        },
+        {
+          "title": "Manager, Sales - Figma Weave (London, United Kingdom)",
+          "department": "Figma Weave",
+          "location": "London, England",
+          "posted_at": "2026-11-07"
+        },
+        {
+          "title": "Product Designer - Figma Weave (Tel Aviv, Israel)",
+          "department": "Figma Weave",
+          "location": "Tel Aviv, Israel",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Manager, Designer Advocates - Figma Weave (Tel Aviv, Israel)",
+          "department": "Figma Weave",
+          "location": "Tel Aviv, Israel",
+          "posted_at": "2026-12-01"
+        },
+        {
+          "title": "Manager, Brand - Figma Weave (Tel Aviv, Israel)",
+          "department": "Figma Weave",
+          "location": "Tel Aviv, Israel",
+          "posted_at": "2026-12-01"
+        },
+        {
+          "title": "Motion Designer - Figma Weave (Tel Aviv, Israel)",
+          "department": "Figma Weave",
+          "location": "Tel Aviv, Israel",
+          "posted_at": "2026-12-01"
+        },
+        {
+          "title": "Senior Counsel (London, United Kingdom)",
+          "department": "Legal",
+          "location": "London, England",
+          "posted_at": "2026-10-16"
+        },
+        {
+          "title": "Designer Advocate (Berlin, Germany)",
+          "department": "Marketing",
+          "location": "Berlin, Germany",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Video Strategist",
+          "department": "Marketing",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-24"
+        },
+        {
+          "title": "Content Strategist, Product",
+          "department": "Marketing",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-29"
+        },
+        {
+          "title": "Brand Designer, Web",
+          "department": "Marketing",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-08"
+        },
+        {
+          "title": "Developer Advocate, Payload",
+          "department": "Marketing",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-29"
+        },
+        {
+          "title": "Director, Creative Brand Expression",
+          "department": "Marketing",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-09"
+        },
+        {
+          "title": "Demand Generation Campaign Manager",
+          "department": "Marketing",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-19"
+        },
+        {
+          "title": "Executive Assistant, People",
+          "department": "People",
+          "location": "San Francisco, CA",
+          "posted_at": "2026-04-15"
+        },
+        {
+          "title": "Director, People Partners - Product, Design & Engineering",
+          "department": "People",
+          "location": "San Francisco, CA; San Francisco, CA \u2022 United States",
+          "posted_at": "2026-08-21"
+        },
+        {
+          "title": "People Partner",
+          "department": "People",
+          "location": "San Francisco, CA \u2022 United States",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Product Manager, Collaboration Tools",
+          "department": "Product",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-02"
+        },
+        {
+          "title": "Product Manager, Figma Pattern Library",
+          "department": "Product",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-10-21"
+        },
+        {
+          "title": "Product Manager, Billing",
+          "department": "Product",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-20"
+        },
+        {
+          "title": "Account Executive, Mid-Market (Berlin, Germany)",
+          "department": "Sales",
+          "location": "Berlin, Germany",
+          "posted_at": "2024-11-01"
+        },
+        {
+          "title": "Account Executive, Mid-Market (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2025-01-13"
+        },
+        {
+          "title": "Account Executive, Mid-Market",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-01-22"
+        },
+        {
+          "title": "Account Executive, Enterprise",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-01-28"
+        },
+        {
+          "title": "Account Executive, Enterprise (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2025-02-21"
+        },
+        {
+          "title": "Account Executive, Strategic",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-17"
+        },
+        {
+          "title": "Manager, Mid-Market Sales",
+          "department": "Sales",
+          "location": "New York, NY; San Francisco, CA",
+          "posted_at": "2025-06-12"
+        },
+        {
+          "title": "Senior Account Executive, SMB",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2025-06-13"
+        },
+        {
+          "title": "Account Executive, Strategic (Paris, France)",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2025-06-17"
+        },
+        {
+          "title": "Account Executive, Enterprise (Bengaluru, India)",
+          "department": "Sales",
+          "location": "Bengaluru, India",
+          "posted_at": "2025-07-22"
+        },
+        {
+          "title": "Account Executive, SMB",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2025-11-01"
+        },
+        {
+          "title": "Account Executive, Enterprise (Berlin, Germany)",
+          "department": "Sales",
+          "location": "Berlin, Germany",
+          "posted_at": "2026-02-03"
+        },
+        {
+          "title": "Account Executive, Enterprise (Tokyo, Japan)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-02-20"
+        },
+        {
+          "title": "Account Executive, Strategic (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2026-04-17"
+        },
+        {
+          "title": "Account Executive, Mid-Market (Paris, France)",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2026-04-09"
+        },
+        {
+          "title": "Account Executive, SMB (Berlin, Germany)",
+          "department": "Sales",
+          "location": "Berlin, Germany",
+          "posted_at": "2026-04-30"
+        },
+        {
+          "title": "Manager, Enterprise Sales",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-05-20"
+        },
+        {
+          "title": "Customer Success Manager (S\u00e3o Paulo, Brazil)",
+          "department": "Sales",
+          "location": "S\u00e3o Paulo, Brazil",
+          "posted_at": "2026-07-06"
+        },
+        {
+          "title": "Manager, Mid-Market Sales (Berlin, Germany)",
+          "department": "Sales",
+          "location": "Berlin, Germany",
+          "posted_at": "2026-07-20"
+        },
+        {
+          "title": "Account Executive, Mid-Market (Sydney, Australia)",
+          "department": "Sales",
+          "location": "Sydney, Australia",
+          "posted_at": "2026-07-19"
+        },
+        {
+          "title": "Senior Manager, Enterprise Sales (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2026-07-24"
+        },
+        {
+          "title": "Director, Strategic Sales (Berlin, Germany)",
+          "department": "Sales",
+          "location": "Berlin, Germany",
+          "posted_at": "2026-08-17"
+        },
+        {
+          "title": "Manager, Customer Success (Tokyo, Japan)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-08-18"
+        },
+        {
+          "title": "Executive Assistant, Sales (S\u00e3o Paulo, Brazil)",
+          "department": "Sales",
+          "location": "S\u00e3o Paulo, Brazil",
+          "posted_at": "2026-09-10"
+        },
+        {
+          "title": "Account Executive, Mid-Market, Mandarin Speaking (Singapore)",
+          "department": "Sales",
+          "location": "Singapore",
+          "posted_at": "2026-09-08"
+        },
+        {
+          "title": "Director, SMB Sales (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2026-09-10"
+        },
+        {
+          "title": "Field Engineer",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-09"
+        },
+        {
+          "title": "Manager, Mid-Market Sales (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2026-09-10"
+        },
+        {
+          "title": "Account Executive, Strategic (S\u00e3o Paulo, Brazil)",
+          "department": "Sales",
+          "location": "S\u00e3o Paulo, Brazil",
+          "posted_at": "2026-09-30"
+        },
+        {
+          "title": "Manager, Solutions Consulting",
+          "department": "Sales",
+          "location": "New York, NY \u2022 United States",
+          "posted_at": "2026-10-20"
+        },
+        {
+          "title": "Senior Solutions Consultant (Seoul, South Korea)",
+          "department": "Sales",
+          "location": "Seoul, South Korea",
+          "posted_at": "2026-10-19"
+        },
+        {
+          "title": "Account Executive, Public Sector - State & Local",
+          "department": "Sales",
+          "location": "San Francisco, CA",
+          "posted_at": "2026-10-22"
+        },
+        {
+          "title": "Customer Activation Manager (Tokyo, Japan)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-10-27"
+        },
+        {
+          "title": "Account Executive, Enterprise (S\u00e3o Paulo, Brazil)",
+          "department": "Sales",
+          "location": "S\u00e3o Paulo, Brazil",
+          "posted_at": "2026-10-29"
+        },
+        {
+          "title": "Sales Operations Manager",
+          "department": "Sales",
+          "location": "New York, NY \u2022 United States",
+          "posted_at": "2026-10-28"
+        },
+        {
+          "title": "Solutions Consultant, SMB (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Solutions Consultant, Mid-Market",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 United States",
+          "posted_at": "2026-11-02"
+        },
+        {
+          "title": "Senior Inside Sales Representative",
+          "department": "Sales",
+          "location": "San Francisco, CA \u2022 New York, NY",
+          "posted_at": "2026-11-10"
+        },
+        {
+          "title": "Account Executive, SMB (Tokyo, Japan)",
+          "department": "Sales",
+          "location": "Tokyo, Japan",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Customer Activation Manager (S\u00e3o Paulo, Brazil)",
+          "department": "Sales",
+          "location": "S\u00e3o Paulo, Brazil",
+          "posted_at": "2026-11-23"
+        },
+        {
+          "title": "Senior Inside Sales Representative (Berlin, Germany)",
+          "department": "Sales",
+          "location": "Berlin, Germany",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Senior Inside Sales Representative (Paris, France)",
+          "department": "Sales",
+          "location": "Paris, France",
+          "posted_at": "2026-11-18"
+        },
+        {
+          "title": "Manager, Deal Desk (London, United Kingdom)",
+          "department": "Sales",
+          "location": "London, England",
+          "posted_at": "2026-11-20"
+        },
+        {
+          "title": "Manager, Recruiting - Sales",
+          "department": "Talent",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-09-16"
+        },
+        {
+          "title": "Manager, Recruiting (London, United Kingdom)",
+          "department": "Talent",
+          "location": "London, England",
+          "posted_at": "2026-10-20"
+        },
+        {
+          "title": "Sales Recruiter (London, United Kingdom)",
+          "department": "Talent",
+          "location": "London, England",
+          "posted_at": "2026-10-30"
+        },
+        {
+          "title": "Technical Recruiter (London, United Kingdom)",
+          "department": "Talent",
+          "location": "London, England",
+          "posted_at": "2026-11-03"
+        },
+        {
+          "title": "Manager, Recruiting - Engineering",
+          "department": "Talent",
+          "location": "San Francisco, CA \u2022 New York, NY \u2022 United States",
+          "posted_at": "2026-11-12"
+        }
+      ],
+      "hiring_velocity_30d": 33,
+      "hiring_confidence": "high",
+      "ai_readiness_score": 45,
+      "priority": "Needs Work",
+      "findings": [
+        "No llms.txt - no curated map of the site for language models",
+        "No llms-full.txt - no single-file content bundle",
+        "robots.txt selectively blocks AI bots: GPTBot, ClaudeBot, Google-Extended, CCBot\u2026"
+      ],
+      "ai_visibility": {
+        "ChatGPT": "partial",
+        "Claude": "partial",
+        "Perplexity": "visible",
+        "Gemini": "blocked",
+        "Apple Intelligence": "visible",
+        "Meta AI": "partial",
+        "Common Crawl": "blocked"
+      },
+      "recommended_actions": [
+        {
+          "fix": "No /llms.txt found, so there is no curated map of the site's key pages for AI tools that read one (an emerging convention)",
+          "impact": "high",
+          "category": "llms.txt"
+        },
+        {
+          "fix": "No /llms-full.txt found, so there is no single-file bundle of key content for LLM ingestion",
+          "impact": "medium",
+          "category": "llms-full.txt"
+        },
+        {
+          "fix": "robots.txt blocks some AI bots, and some of the blocked bots power widely used assistants",
+          "impact": "medium",
+          "category": "robots.txt"
+        }
+      ],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 0,
+        "llms.txt (spec-valid)": 0,
+        "llms-full.txt": 0,
+        "AI bot policy": 10,
+        "sitemap.xml": 10,
+        "Schema.org": 15,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    },
+    {
+      "domain": "github.com",
+      "company_name": "GitHub",
+      "homepage_status": 200,
+      "has_llms_txt": true,
+      "llms_txt_size": 28658,
+      "llms_txt_valid": false,
+      "has_llms_full_txt": true,
+      "llms_full_txt_size": 28658,
+      "has_robots_txt": true,
+      "robots_ai_policy": "selective",
+      "blocked_ai_bots": [
+        "Bytespider"
+      ],
+      "allowed_ai_bots": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "Claude-Web",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot",
+        "Applebot-Extended",
+        "cohere-ai",
+        "Meta-ExternalAgent",
+        "FacebookBot"
+      ],
+      "has_sitemap": true,
+      "sitemap_url_count": 376,
+      "sitemap_kind": "urlset",
+      "sitemap_truncated": false,
+      "has_schema_org": false,
+      "schema_types": [],
+      "has_og_tags": true,
+      "has_meta_description": true,
+      "uses_https": true,
+      "ats_provider": "careers_page",
+      "ats_token": "",
+      "job_count": 6,
+      "job_postings": [
+        {
+          "title": "developer platform.",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "developer collaboration.",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Manager fundamentals",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "developer newsletter",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Developer API",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        },
+        {
+          "title": "Candidate Data Privacy",
+          "department": "",
+          "location": "",
+          "posted_at": ""
+        }
+      ],
+      "hiring_velocity_30d": null,
+      "hiring_confidence": "low",
+      "ai_readiness_score": 70,
+      "priority": "AI-Ready",
+      "findings": [
+        "llms.txt exists but fails spec - missing H1 or link list; AI crawlers may ignore it",
+        "robots.txt selectively blocks AI bots: Bytespider",
+        "No Schema.org JSON-LD - no machine-readable facts about the organization"
+      ],
+      "ai_visibility": {
+        "ChatGPT": "visible",
+        "Claude": "visible",
+        "Perplexity": "visible",
+        "Gemini": "visible",
+        "Apple Intelligence": "visible",
+        "Meta AI": "visible",
+        "Common Crawl": "visible"
+      },
+      "recommended_actions": [
+        {
+          "fix": "No Schema.org JSON-LD markup found on the homepage (such as Organization, WebSite, Product or LocalBusiness)",
+          "impact": "high",
+          "category": "schema"
+        },
+        {
+          "fix": "The llms.txt does not follow the spec format (needs an H1 title and a - [title](url) link list)",
+          "impact": "medium",
+          "category": "llms.txt"
+        },
+        {
+          "fix": "robots.txt blocks some AI bots, and some of the blocked bots power widely used assistants",
+          "impact": "medium",
+          "category": "robots.txt"
+        }
+      ],
+      "llms_txt_starter": "# Your Company\n\n> Your Company - replace this paragraph with a one-sentence summary of what you do, who you serve, and where you're based.\n\n## About\n- [Overview](https://example.com/about)\n- [Leadership & team](https://example.com/team)\n- [Locations](https://example.com/locations)\n\n## Products and services\n- [Main offering](https://example.com/products)\n- [Pricing or plans](https://example.com/pricing)\n- [Who we serve](https://example.com/customers)\n\n## Insights & thought leadership\n- [Articles & publications](https://example.com/insights)\n- [News](https://example.com/news)\n- [Events & webinars](https://example.com/events)\n\n## Contact\n- [Contact us](https://example.com/contact)\n- [Careers](https://example.com/careers)\n\n## Optional\n- [Press kit](https://example.com/press)",
+      "score_breakdown": {
+        "llms.txt (present)": 30,
+        "llms.txt (spec-valid)": 0,
+        "llms-full.txt": 10,
+        "AI bot policy": 10,
+        "sitemap.xml": 10,
+        "Schema.org": 0,
+        "Open Graph": 5,
+        "Meta description": 5
+      },
+      "error": "",
+      "failed_checks": []
+    }
+  ],
+  "run_id": "e9e5c28f64a241d5ac7f8022431a547c"
+}

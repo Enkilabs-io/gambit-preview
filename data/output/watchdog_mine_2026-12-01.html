@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>WATCHDOG // Public web AI-readiness watch (preview) // 2026-12-01</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root {
+  --bg:           #06070a;
+  --panel:        #0c0f15;
+  --panel-2:      #11151d;
+  --panel-3:      #161b25;
+  --panel-hover:  #1a2030;
+  --border:       #1c2230;
+  --border-2:     #2a3142;
+  --border-3:     #3b4459;
+  --text:         #e6ebf2;
+  --text-muted:   #8c95a3;
+  --text-dim:     #5a6573;
+  --text-faint:   #3a4150;
+
+  --cyan:         #4dd6ff;
+  --cyan-soft:    rgba(77, 214, 255, 0.12);
+  --cyan-edge:    rgba(77, 214, 255, 0.35);
+  --amber:        #ff9d3c;
+  --amber-soft:   rgba(255, 157, 60, 0.12);
+  --amber-edge:   rgba(255, 157, 60, 0.4);
+  --red:          #ff4d5e;
+  --red-soft:     rgba(255, 77, 94, 0.12);
+  --red-edge:     rgba(255, 77, 94, 0.4);
+  --green:        #2ed47a;
+  --green-soft:   rgba(46, 212, 122, 0.12);
+  --green-edge:   rgba(46, 212, 122, 0.35);
+
+  --topbar:   #5b6b7a;
+  --topbar-bg:#10161c;
+
+  --mono:         'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:         'Inter Tight', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+  min-height: 100%;
+}
+body {
+  background:
+    linear-gradient(rgba(77,214,255,0.012) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(77,214,255,0.012) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(circle at 50% 0%, #0d1218 0%, #06070a 70%);
+  padding: 0;
+}
+::selection { background: var(--cyan); color: var(--bg); }
+
+/* ============================================================ TOP BAR */
+.topbar {
+  background: var(--topbar-bg);
+  border-bottom: 1px solid #1f2933;
+  color: #9aa7b4;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  height: 24px;
+}
+.topbar::before, .topbar::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 28%;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(120,140,160,0.12) 6px 12px);
+  pointer-events: none;
+}
+.topbar::before { left: 0; }
+.topbar::after  { right: 0; transform: scaleX(-1); }
+.topbar > * { position: relative; z-index: 1; background: var(--topbar-bg); padding: 0 12px; }
+
+/* ============================================================ DOC SHELL */
+.doc {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+}
+
+/* ============================================================ HEADER */
+.hdr {
+  background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
+  border: 1px solid var(--border-2);
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hdr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(77,214,255,0.08) 0%, transparent 40%),
+    repeating-linear-gradient(90deg, transparent 0 80px, rgba(77,214,255,0.02) 80px 81px);
+  pointer-events: none;
+}
+.hdr__kicker {
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.hdr__kicker .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 50% { opacity: 0.35; } }
+.hdr__title {
+  font: 700 28px/1.15 var(--sans);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+  position: relative;
+}
+.hdr__sub {
+  font: 500 13px/1 var(--mono);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+}
+.hdr__meta {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  position: relative;
+}
+.mcell {
+  background: var(--panel);
+  padding: 14px 18px;
+}
+.mcell__lbl {
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.mcell__val {
+  font: 700 20px/1 var(--sans);
+  color: var(--text);
+}
+.mcell__val.cyan  { color: var(--cyan); }
+.mcell__val.red   { color: var(--red); }
+.mcell__val.amber { color: var(--amber); }
+.mcell__val.dim   { color: var(--text-dim); }
+.mcell__sub {
+  font: 500 10px/1 var(--mono);
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============================================================ SECTION */
+.section {
+  margin-top: 28px;
+}
+.section__hdr {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.section__title {
+  font: 700 14px/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.section__count {
+  font: 600 11px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+}
+.section__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+  margin-left: 8px;
+}
+
+/* ============================================================ EMPTY */
+.empty {
+  background: var(--panel);
+  border: 1px dashed var(--border-2);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty__ico {
+  font: 700 10px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.3em;
+  margin-bottom: 8px;
+}
+
+/* ============================================================ CATEGORY GROUP */
+.cat {
+  margin-bottom: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.cat__hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--border);
+}
+.cat__tag {
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  padding: 4px 8px;
+  background: var(--cyan-soft);
+  border: 1px solid var(--cyan-edge);
+}
+.cat__n {
+  margin-left: auto;
+  font: 500 11px/1 var(--mono);
+  color: var(--text-dim);
+}
+
+/* ============================================================ EVENT ROW */
+.ev {
+  display: grid;
+  grid-template-columns: 4px 90px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.ev:last-child { border-bottom: 0; }
+.ev:hover { background: var(--panel-hover); }
+.ev__sev {
+  align-self: stretch;
+  width: 3px;
+}
+.ev__sev.major   { background: var(--red); box-shadow: 0 0 8px var(--red-edge); }
+.ev__sev.notable { background: var(--amber); box-shadow: 0 0 8px var(--amber-edge); }
+.ev__sev.info    { background: var(--text-dim); }
+.ev__firm {
+  font: 600 12px/1.3 var(--sans);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev__firm .dom {
+  display: block;
+  font: 500 10px/1.3 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+.ev__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ev__label {
+  font: 600 13px/1.3 var(--sans);
+  color: var(--text);
+}
+.ev__summary {
+  font: 500 11px/1.35 var(--mono);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.ev__sevbadge {
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 7px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.ev__sevbadge.major   { color: var(--red);   border-color: var(--red-edge);   background: var(--red-soft); }
+.ev__sevbadge.notable { color: var(--amber); border-color: var(--amber-edge); background: var(--amber-soft); }
+.ev__sevbadge.info    { color: var(--text-muted); border-color: var(--border-2); background: var(--panel-2); }
+
+/* ============================================================ MOVERS */
+.movers {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.mover {
+  display: grid;
+  grid-template-columns: 220px 1fr 100px 80px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.mover:last-child { border-bottom: 0; }
+.mover__firm {
+  font: 600 12px/1.3 var(--sans);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mover__firm .dom {
+  display: block;
+  font: 500 10px/1.3 var(--mono);
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.mover__bar {
+  position: relative;
+  height: 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+.mover__tick {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--text-dim);
+}
+.mover__tick.from { background: var(--text-dim); }
+.mover__tick.to.up   { background: var(--green); box-shadow: 0 0 8px var(--green-edge); }
+.mover__tick.to.down { background: var(--red);   box-shadow: 0 0 8px var(--red-edge); }
+.mover__tick.to.flat { background: var(--text-muted); }
+.mover__fill {
+  position: absolute;
+  top: 3px; bottom: 3px;
+  background: rgba(77,214,255,0.08);
+  border-top: 1px dashed var(--cyan-edge);
+  border-bottom: 1px dashed var(--cyan-edge);
+}
+.mover__fill.up   { background: rgba(46, 212, 122, 0.12); border-color: var(--green-edge); }
+.mover__fill.down { background: rgba(255, 77, 94, 0.12); border-color: var(--red-edge); }
+.mover__score {
+  font: 600 11px/1 var(--mono);
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+.mover__score .cur {
+  color: var(--text);
+  font-weight: 700;
+}
+.mover__delta {
+  font: 700 13px/1 var(--mono);
+  text-align: right;
+  letter-spacing: 0.02em;
+}
+.mover__delta.up   { color: var(--green); }
+.mover__delta.down { color: var(--red); }
+.mover__delta.flat { color: var(--text-dim); }
+
+/* ============================================================ FIRM CARDS */
+.firms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 760px) { .firms { grid-template-columns: 1fr; } }
+.firm {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+}
+.firm__hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.firm__name {
+  font: 700 13px/1.2 var(--sans);
+  color: var(--text);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.firm__name .dom {
+  font: 500 10px/1.3 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  margin-left: 8px;
+}
+.firm__sev {
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.2em;
+  color: var(--red);
+  padding: 3px 6px;
+  border: 1px solid var(--red-edge);
+  background: var(--red-soft);
+}
+.firm__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.firm__ev {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 500 12px/1.4 var(--sans);
+}
+.firm__ev .sev {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0;
+  align-self: center;
+}
+.firm__ev .sev.major   { background: var(--red); }
+.firm__ev .sev.notable { background: var(--amber); }
+.firm__ev .lbl { color: var(--text); font-weight: 600; }
+.firm__ev .sum { color: var(--text-muted); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.02em; }
+
+/* ============================================================ COUNTS STRIP */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 16px;
+}
+.count {
+  background: var(--panel);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.count__dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.count__dot.major   { background: var(--red);   box-shadow: 0 0 10px var(--red-edge); }
+.count__dot.notable { background: var(--amber); box-shadow: 0 0 10px var(--amber-edge); }
+.count__dot.info    { background: var(--text-dim); }
+.count__n {
+  font: 700 22px/1 var(--sans);
+  color: var(--text);
+}
+.count__lbl {
+  font: 600 10px/1.2 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ============================================================ PAGE CHANGES */
+.pi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 760px) { .pi-grid { grid-template-columns: 1fr; } }
+
+.pi-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.pi-card__hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--border);
+}
+.pi-card__name {
+  font: 700 12px/1.2 var(--sans);
+  color: var(--text);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pi-card__dom {
+  font: 500 10px/1 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+.pi-pages {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pi-page {
+  border-left: 2px solid var(--border-2);
+  padding-left: 10px;
+}
+.pi-page__tag {
+  font: 700 9px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.pi-page__url {
+  font: 400 11px/1.4 var(--mono);
+  color: var(--cyan);
+  text-decoration: none;
+  word-break: break-all;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.pi-page__url:hover { text-decoration: underline; }
+.pi-change {
+  margin-bottom: 6px;
+}
+.pi-change__field {
+  font: 600 10px/1.3 var(--mono);
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.pi-change__old {
+  font: 400 11px/1.4 var(--sans);
+  color: var(--text-dim);
+  text-decoration: line-through;
+  margin-bottom: 2px;
+}
+.pi-change__new {
+  font: 500 11px/1.4 var(--sans);
+  color: var(--text);
+}
+.pi-change__item {
+  font: 400 11px/1.4 var(--sans);
+  color: var(--text-muted);
+  padding-left: 8px;
+  border-left: 1px solid var(--border-2);
+  margin-bottom: 2px;
+}
+.pi-change__item.added  { color: var(--green); border-color: var(--green-edge); }
+.pi-change__item.removed { color: var(--red);  border-color: var(--red-edge);  text-decoration: line-through; }
+
+/* ============================================================ FOOT */
+.foot {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.foot__brand { color: var(--cyan); }
+
+@media (max-width: 680px) {
+  .doc { padding: 20px 16px 60px; }
+  .hdr { padding: 20px 18px; }
+  .hdr__title { font-size: 22px; }
+  .hdr__meta { grid-template-columns: repeat(2, 1fr); }
+  .ev { grid-template-columns: 4px 1fr auto; }
+  .ev__firm { display: none; }
+  .mover { grid-template-columns: 120px 1fr 70px 60px; gap: 8px; }
+  .mover__score { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>// GAMBIT WATCH</span>
+  <span>COHORT · Public web AI-readiness watch (preview)</span>
+  <span>WINDOW · baseline → 2026-12-01</span>
+</div>
+
+<div class="doc">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr__kicker"><span class="dot"></span><span>WEEKLY WATCH DIGEST</span></div>
+    <div class="hdr__title" id="hdr-title">-</div>
+    <div class="hdr__sub" id="hdr-sub">-</div>
+    <div class="hdr__meta">
+      <div class="mcell">
+        <div class="mcell__lbl">Watchlist</div>
+        <div class="mcell__val" id="m-watch">-</div>
+        <div class="mcell__sub">Sites tracked</div>
+      </div>
+      <div class="mcell">
+        <div class="mcell__lbl">Events</div>
+        <div class="mcell__val cyan" id="m-events">-</div>
+        <div class="mcell__sub">Detected this cycle</div>
+      </div>
+      <div class="mcell">
+        <div class="mcell__lbl">Movers</div>
+        <div class="mcell__val amber" id="m-movers">-</div>
+        <div class="mcell__sub">Score delta ≥ 5</div>
+      </div>
+      <div class="mcell">
+        <div class="mcell__lbl">Major Alerts</div>
+        <div class="mcell__val red" id="m-major">-</div>
+        <div class="mcell__sub">Action recommended</div>
+      </div>
+      <div class="mcell" id="m-unreachable-cell" style="display:none">
+        <div class="mcell__lbl">Unreachable</div>
+        <div class="mcell__val" style="color:#888" id="m-unreachable">-</div>
+        <div class="mcell__sub">Did not respond</div>
+      </div>
+    </div>
+
+    <div class="counts">
+      <div class="count"><span class="count__dot major"></span><span class="count__n" id="c-major">0</span><span class="count__lbl">Major</span></div>
+      <div class="count"><span class="count__dot notable"></span><span class="count__n" id="c-notable">0</span><span class="count__lbl">Notable</span></div>
+      <div class="count"><span class="count__dot info"></span><span class="count__n" id="c-info">0</span><span class="count__lbl">Info</span></div>
+    </div>
+  </div>
+
+  <!-- CITED PAGE CHANGES (hidden until a watched URL actually moved) -->
+  <div class="section" id="section-page-changes" style="display:none">
+    <div class="section__hdr">
+      <div class="section__title">Cited page changes</div>
+      <div class="section__count" id="pi-count"></div>
+      <div class="section__rule"></div>
+    </div>
+    <div id="page-changes"></div>
+  </div>
+
+  <!-- EVENT FEED -->
+  <div class="section">
+    <div class="section__hdr">
+      <div class="section__title">Signal Events</div>
+      <div class="section__count" id="ev-count">- events</div>
+      <div class="section__rule"></div>
+    </div>
+    <div id="event-feed"></div>
+  </div>
+
+  <!-- MOVERS -->
+  <div class="section">
+    <div class="section__hdr">
+      <div class="section__title">Biggest Movers</div>
+      <div class="section__count" id="mv-count">-</div>
+      <div class="section__rule"></div>
+    </div>
+    <div id="movers"></div>
+  </div>
+
+  <!-- PER-SITE ROLLUP -->
+  <div class="section">
+    <div class="section__hdr">
+      <div class="section__title">By Site · Major & Notable</div>
+      <div class="section__count" id="firm-count">-</div>
+      <div class="section__rule"></div>
+    </div>
+    <div id="firms"></div>
+  </div>
+
+  <!-- SCAN COVERAGE - hidden when every domain responded -->
+  <div class="section" id="section-coverage" style="display:none">
+    <div class="section__hdr">
+      <div class="section__title">Scan Coverage</div>
+      <div class="section__count" id="cov-count">-</div>
+      <div class="section__rule"></div>
+    </div>
+    <div id="coverage"></div>
+  </div>
+
+  <div class="foot">
+    <div class="foot__brand">Gambit · AI readiness watch</div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span>GENERATED · 2026-12-01</span>
+
+      <a href="https://github.com/Enkilabs-io/gambit" target="_blank" rel="noopener"
+         style="font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+                color:inherit;text-decoration:none;opacity:.4;transition:opacity .2s;"
+         onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='.4'">
+        Powered by Gambit
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================ PAYLOAD */
+const PAYLOAD = {"list_name": "mine", "cohort_label": "Public web AI-readiness watch (preview)", "old_date": "baseline", "new_date": "2026-12-01", "events": [{"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 95/100 - well positioned", "domain": "cloudflare.com", "company_name": "Cloudflare", "score": 95, "priority": "Best-in-Class", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "Moderate AI readiness", "summary": "Score 45/100 - some gaps remain", "domain": "figma.com", "company_name": "Figma", "score": 45, "priority": "Needs Work", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 70/100 - well positioned", "domain": "github.com", "company_name": "GitHub", "score": 70, "priority": "AI-Ready", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 70/100 - well positioned", "domain": "linear.app", "company_name": "Linear", "score": 70, "priority": "AI-Ready", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 65/100 - well positioned", "domain": "notion.so", "company_name": "Notion", "score": 65, "priority": "AI-Ready", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 95/100 - well positioned", "domain": "shopify.com", "company_name": "Shopify", "score": 95, "priority": "Best-in-Class", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 70/100 - well positioned", "domain": "stripe.com", "company_name": "Stripe", "score": 70, "priority": "AI-Ready", "extra": {}}, {"type": "first_scan", "category": "Baseline", "severity": "info", "label": "High AI readiness", "summary": "Score 85/100 - well positioned", "domain": "vercel.com", "company_name": "Vercel", "score": 85, "priority": "Best-in-Class", "extra": {}}], "counts": {"major": 0, "notable": 0, "info": 8}, "movers": [], "by_firm": {}, "unreachable_domains": [], "totals": {"watchlist": 8, "active_movers": 0, "unreachable": 0, "scanned": 8}, "brand_line": "Gambit \u00b7 AI readiness watch", "page_changes": [{"domain": "cloudflare.com", "company_name": "Cloudflare", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://cloudflare.com/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "figma.com", "company_name": "Figma", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://figma.com/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "github.com", "company_name": "GitHub", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://github.com/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "linear.app", "company_name": "Linear", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://linear.app/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "notion.so", "company_name": "Notion", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://notion.so/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "shopify.com", "company_name": "Shopify", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://shopify.com/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "stripe.com", "company_name": "Stripe", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://stripe.com/", "status": "baseline", "changes": [], "error": ""}]}, {"domain": "vercel.com", "company_name": "Vercel", "has_changes": false, "pages": [{"page_type": "watchlist", "url": "https://vercel.com/", "status": "baseline", "changes": [], "error": ""}]}], "gaps": []};
+
+/* ============================================================ HELPERS */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const plur = (n, s) => n + " " + s + (n === 1 ? "" : "s");
+
+/* ============================================================ HEADER */
+function renderHeader() {
+  const p = PAYLOAD;
+  $("hdr-title").textContent =
+    `Week of ${p.new_date} · ${p.cohort_label}`;
+  $("hdr-sub").textContent = (p.old_date === "baseline"
+    ? `Baseline scan ${p.new_date}`
+    : `Baseline ${p.old_date} → ${p.new_date}`);
+
+  $("m-watch").textContent  = p.totals.watchlist;
+  $("m-events").textContent = p.events.length;
+  $("m-movers").textContent = p.totals.active_movers;
+  $("m-major").textContent  = p.counts.major || 0;
+  const unreachable = p.totals.unreachable || 0;
+  if (unreachable > 0) {
+    $("m-unreachable").textContent = unreachable;
+    $("m-unreachable-cell").style.display = "";
+  }
+
+  $("c-major").textContent   = p.counts.major   || 0;
+  $("c-notable").textContent = p.counts.notable || 0;
+  $("c-info").textContent    = p.counts.info    || 0;
+}
+
+/* ============================================================ EVENT FEED */
+function renderFeed() {
+  const p = PAYLOAD;
+  $("ev-count").textContent = plur(p.events.length, "event");
+
+  const host = $("event-feed");
+  if (!p.events.length) {
+    // "Nothing changed" and "we never reached it" must never look the same.
+    // When part of the watchlist did not respond, say so here rather than
+    // asserting stability we did not observe.
+    const missed = (p.unreachable_domains || []).length;
+    const seen   = (p.totals && p.totals.scanned) || 0;
+    const gaps   = (p.gaps || []).length;
+    host.innerHTML = missed
+      ? `<div class="empty">
+           <div class="empty__ico">// NO CHANGE ACROSS ${seen} DOMAIN${seen === 1 ? "" : "S"}</div>
+           <div>The ${seen} domain${seen === 1 ? "" : "s"} that responded ${seen === 1 ? "was" : "were"} stable across this window.
+                ${missed} did not respond and ${missed === 1 ? "was" : "were"} not assessed - see Scan Coverage below.</div>
+         </div>`
+      : gaps
+      ? `<div class="empty">
+           <div class="empty__ico">// NO CHANGE IN THE CHECKS THAT RAN</div>
+           <div>No change was detected in the checks that completed. Part of this scan did not complete - see Scan Coverage below.</div>
+         </div>`
+      : `<div class="empty">
+           <div class="empty__ico">// NO CHANGE DETECTED</div>
+           <div>The watchlist was stable across this window.</div>
+         </div>`;
+    return;
+  }
+
+  // Group by category, preserving severity order within
+  const byCat = {};
+  p.events.forEach(e => { (byCat[e.category] = byCat[e.category] || []).push(e); });
+  const sevOrder = { major: 0, notable: 1, info: 2 };
+  const sevClass = s => (sevOrder[s] !== undefined ? s : "info");
+
+  // Category order: most severe first, then size
+  const cats = Object.keys(byCat).sort((a, b) => {
+    const aMax = Math.min(...byCat[a].map(e => sevOrder[e.severity] ?? 9));
+    const bMax = Math.min(...byCat[b].map(e => sevOrder[e.severity] ?? 9));
+    if (aMax !== bMax) return aMax - bMax;
+    return byCat[b].length - byCat[a].length;
+  });
+
+  host.innerHTML = cats.map(cat => {
+    const items = byCat[cat].slice().sort((a, b) =>
+      (sevOrder[a.severity] ?? 9) - (sevOrder[b.severity] ?? 9)
+    );
+    const rows = items.map(e => `
+      <div class="ev">
+        <div class="ev__sev ${sevClass(e.severity)}"></div>
+        <div class="ev__firm">${esc(e.company_name)}<span class="dom">${esc(e.domain)}</span></div>
+        <div class="ev__body">
+          <div class="ev__label">${esc(e.label)}</div>
+          <div class="ev__summary">${esc(e.summary || "")}</div>
+        </div>
+        <div class="ev__sevbadge ${sevClass(e.severity)}">${sevClass(e.severity)}</div>
+      </div>`).join("");
+
+    return `
+      <div class="cat">
+        <div class="cat__hdr">
+          <div class="cat__tag">${esc(cat)}</div>
+          <div class="cat__n">${plur(items.length, "event")}</div>
+        </div>
+        ${rows}
+      </div>`;
+  }).join("");
+}
+
+/* ============================================================ MOVERS */
+function renderMovers() {
+  const p = PAYLOAD;
+  const movers = p.movers || [];
+  $("mv-count").textContent = plur(movers.length, "site");
+
+  const host = $("movers");
+  if (!movers.length) {
+    host.innerHTML = `
+      <div class="empty">
+        <div class="empty__ico">// NO SCORE MOVEMENT</div>
+        <div>No site in the watchlist changed score since baseline.</div>
+      </div>`;
+    return;
+  }
+
+  // Score bar is 0-100
+  const rows = movers.map(m => {
+    const from = Math.max(0, Math.min(100, m.from));
+    const to   = Math.max(0, Math.min(100, m.to));
+    const lo = Math.min(from, to);
+    const hi = Math.max(from, to);
+    const dir = m.delta > 0 ? "up" : (m.delta < 0 ? "down" : "flat");
+    const sign = m.delta > 0 ? "+" : "";
+    const fillLeft = lo + "%";
+    const fillWidth = Math.max(0.5, hi - lo) + "%";
+
+    return `
+      <div class="mover">
+        <div class="mover__firm">${esc(m.company_name)}<span class="dom">${esc(m.domain)}</span></div>
+        <div class="mover__bar">
+          <div class="mover__fill ${dir}" style="left:${fillLeft};width:${fillWidth};"></div>
+          <div class="mover__tick from" style="left:${from}%;" title="was ${from}"></div>
+          <div class="mover__tick to ${dir}" style="left:${to}%;" title="now ${to}"></div>
+        </div>
+        <div class="mover__score">${m.from}<span class="cur"> → ${m.to}</span></div>
+        <div class="mover__delta ${dir}">${sign}${m.delta}</div>
+      </div>`;
+  }).join("");
+
+  host.innerHTML = `<div class="movers">${rows}</div>`;
+}
+
+/* ============================================================ BY FIRM */
+function renderFirms() {
+  const p = PAYLOAD;
+  const entries = Object.entries(p.by_firm || {});
+  // Most-major first
+  entries.sort((a, b) => {
+    const score = arr => arr.filter(e => e.severity === "major").length * 10
+                       + arr.filter(e => e.severity === "notable").length;
+    return score(b[1]) - score(a[1]);
+  });
+
+  $("firm-count").textContent = plur(entries.length, "site");
+  const host = $("firms");
+  if (!entries.length) {
+    host.innerHTML = `
+      <div class="empty">
+        <div class="empty__ico">// NO ACTIONABLE CHANGES</div>
+        <div>No site triggered a major or notable event this cycle.</div>
+      </div>`;
+    return;
+  }
+
+  host.innerHTML = entries.map(([firm, evs]) => {
+    const hasMajor = evs.some(e => e.severity === "major");
+    const domain = (evs[0] && evs[0].domain) || firm;
+    const name = (evs[0] && evs[0].company_name) || domain;
+    const evRows = evs
+      .slice()
+      .sort((a, b) => (a.severity === "major" ? -1 : 1))
+      .map(e => `
+        <div class="firm__ev">
+          <span class="sev ${["major","notable","info"].includes(e.severity) ? e.severity : "info"}"></span>
+          <span class="lbl">${esc(e.label)}</span>
+          <span class="sum">${esc(e.summary || "")}</span>
+        </div>`).join("");
+    return `
+      <div class="firm">
+        <div class="firm__hdr">
+          <div class="firm__name">${esc(name)}${name !== domain ? `<span class="dom">${esc(domain)}</span>` : ""}</div>
+          ${hasMajor ? '<div class="firm__sev">MAJOR</div>' : ''}
+        </div>
+        <div class="firm__list">${evRows}</div>
+      </div>`;
+  }).join("");
+}
+
+/* ============================================================ PAGE CHANGES */
+function renderPageChanges() {
+  const section = $("section-page-changes");
+  const changes = (PAYLOAD.page_changes || []).filter(
+    r => r.has_changes && r.pages && r.pages.some(p => p.status === "changed" && p.changes.length)
+  );
+
+  const piCount = $("pi-count");
+  const host    = $("page-changes");
+  if (!section || !host) return;
+
+  if (!changes.length) {
+    section.style.display = "none";
+    return;
+  }
+
+  const labels = { owned: "Your site", pinned: "Monitored page", watchlist: "Homepage" };
+  const nPages = changes.reduce((n, r) =>
+    n + r.pages.filter(p => p.status === "changed" && p.changes && p.changes.length).length, 0);
+  section.style.display = "";
+  piCount.textContent = nPages + " citation" + (nPages === 1 ? "" : "s");
+
+  host.innerHTML = `<div class="pi-grid">${changes.map(r => {
+    const changedPages = r.pages.filter(p => p.status === "changed" && p.changes.length);
+    const pagesHtml = changedPages.map(page => {
+      const changesHtml = page.changes.map(ch => {
+        if (ch.old !== undefined && ch.new !== undefined) {
+          return `<div class="pi-change">
+            <div class="pi-change__field">${esc(ch.field)}</div>
+            <div class="pi-change__old">${esc(ch.old)}</div>
+            <div class="pi-change__new">${esc(ch.new)}</div>
+          </div>`;
+        }
+        const items = (ch.added || ch.removed || []).map(item =>
+          `<div class="pi-change__item ${ch.added ? 'added' : 'removed'}">${esc(item)}</div>`
+        ).join("");
+        return `<div class="pi-change">
+          <div class="pi-change__field">${esc(ch.field)}</div>
+          ${items}
+        </div>`;
+      }).join("");
+      const href = page.url || "";
+      const cite = href
+        ? ("<a class=\"pi-page__url\" href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener\">" + esc(href) + "</a>")
+        : "";
+      return `<div class="pi-page">
+        <div class="pi-page__tag">${esc(labels[page.page_type] || page.page_type)}</div>
+        ${cite}
+        ${changesHtml}
+      </div>`;
+    }).join("");
+
+    return `<div class="pi-card">
+      <div class="pi-card__hdr">
+        <div class="pi-card__name">${esc(r.company_name || r.domain)}</div>
+        <div class="pi-card__dom">${esc(r.domain)}</div>
+      </div>
+      <div class="pi-pages">${pagesHtml}</div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+/* ============================================================ SCAN COVERAGE */
+/* A domain that did not respond emits no events, so without this section the
+   brief would read as "nothing changed" for a domain nobody actually looked at.
+   Rendered only when there is a gap - a clean cycle says nothing. */
+function renderCoverage() {
+  const p = PAYLOAD;
+  const missed = p.unreachable_domains || [];
+  const gaps = p.gaps || [];
+  if (!missed.length && !gaps.length) return;
+
+  const seen  = (p.totals && p.totals.scanned) || 0;
+  const total = seen + missed.length;
+
+  $("section-coverage").style.display = "";
+  $("cov-count").textContent = missed.length ? `${seen} of ${total} responded` : `${gaps.length} gap${gaps.length === 1 ? "" : "s"}`;
+  const gapHtml = gaps.map(g => `<div style="padding:4px 0;">${esc(g)}</div>`).join("");
+  if (!missed.length) {
+    $("coverage").innerHTML = `<div class="empty" style="text-align:left;padding:14px 16px;">${gapHtml}</div>`;
+    return;
+  }
+  $("coverage").innerHTML = gapHtml + `
+    <div class="empty" style="text-align:left;padding:14px 16px;">
+      <div style="margin-bottom:10px;">
+        <b>${missed.length}</b> of <b>${total}</b> watchlist domain${total === 1 ? "" : "s"}
+        did not respond this cycle and ${missed.length === 1 ? "was" : "were"} not assessed.
+        Their absence from this brief is a scan gap, not a finding of no change.
+      </div>
+      ${missed.map(u => `
+        <div style="display:flex;gap:10px;align-items:baseline;padding:4px 0;">
+          <span style="font:600 11px/1.4 var(--sans);">${esc(u.company_name)}</span>
+          <span style="font:400 10px/1.4 var(--mono);opacity:.55;">${esc(u.domain)}</span>
+          <span style="font:400 10px/1.4 var(--mono);opacity:.45;margin-left:auto;">${esc(u.error)}</span>
+        </div>`).join("")}
+    </div>`;
+}
+
+/* ============================================================ BOOT */
+renderHeader();
+renderPageChanges();
+renderFeed();
+renderMovers();
+renderFirms();
+renderCoverage();
+</script>
+</body>
+</html>

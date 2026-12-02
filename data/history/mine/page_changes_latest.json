@@ -1,0 +1,114 @@
+[
+  {
+    "domain": "cloudflare.com",
+    "company_name": "Cloudflare",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://cloudflare.com/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "figma.com",
+    "company_name": "Figma",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://figma.com/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "github.com",
+    "company_name": "GitHub",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://github.com/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "linear.app",
+    "company_name": "Linear",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://linear.app/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "notion.so",
+    "company_name": "Notion",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://notion.so/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "shopify.com",
+    "company_name": "Shopify",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://shopify.com/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "stripe.com",
+    "company_name": "Stripe",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://stripe.com/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  },
+  {
+    "domain": "vercel.com",
+    "company_name": "Vercel",
+    "has_changes": false,
+    "pages": [
+      {
+        "page_type": "watchlist",
+        "url": "https://vercel.com/",
+        "status": "baseline",
+        "changes": [],
+        "error": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "my_site": "",
+  "competitors": [
+    "stripe.com",
+    "shopify.com",
+    "cloudflare.com",
+    "notion.so",
+    "linear.app",
+    "figma.com",
+    "vercel.com",
+    "github.com"
+  ],
+  "title": "Public web AI-readiness watch (preview)",
+  "company_names": {
+    "stripe.com": "Stripe",
+    "shopify.com": "Shopify",
+    "cloudflare.com": "Cloudflare",
+    "notion.so": "Notion",
+    "linear.app": "Linear",
+    "figma.com": "Figma",
+    "vercel.com": "Vercel",
+    "github.com": "GitHub"
+  }
+}

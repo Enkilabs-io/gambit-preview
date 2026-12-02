@@ -1,0 +1,24 @@
+{
+  "url": "https://vercel.com/",
+  "kind": "watchlist",
+  "date": "2026-12-01",
+  "content": {
+    "title": "Agentic Infrastructure - Vercel",
+    "meta_desc": "The autonomous stack for every app and agent.",
+    "h1": "",
+    "h2s": [
+      "Build agents on infrastructure that thinks like them",
+      "Ship apps that scale from zero to millions instantly",
+      "Host platforms that serve every customer",
+      "Recently shipped",
+      "Built by you, or your agents"
+    ],
+    "h3s": [],
+    "paragraphs": [
+      "Notion powers millions of agent conversations daily on Vercel.",
+      "Zapier serves over 100 million monthly website visits on Vercel.",
+      "Mintlify powers documentation for over 20,000 companies on Vercel."
+    ]
+  },
+  "hash": "f872f4e17dfe621b"
+}
